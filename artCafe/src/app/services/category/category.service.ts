@@ -4,16 +4,19 @@ import { Observable } from 'rxjs';
 import { Category } from '../../models/category';
 import { map, tap } from 'rxjs/operators';
 import { GetCategoriesResponse } from '../../models/get-categories-response';
+import { environment } from '../../../environments/environment';
+
+
 
 @Injectable({ providedIn: 'root' })
 export class CategoryService {
   
  
-  private apiUrl = 'http://localhost:8080/api/v1';
+  //private apiUrl = 'http://localhost:8080/api/v1';
 
   constructor(private http: HttpClient) { }
 
-
+private apiUrl = environment.urlBackend;
 
 getAll(): Observable<Category[]> {
   return this.http.get<{ category: Category[] }>(`${this.apiUrl}/category/get-category`)

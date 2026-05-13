@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
-
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -12,8 +12,8 @@ export class AuthuserService {
   private userSubject = new BehaviorSubject<any>(null);
   user$ = this.userSubject.asObservable();
   
-  private api = 'http://localhost:8080/api/v1';
-
+ // private api = 'http://localhost:8080/api/v1';
+private api = environment.urlBackend;
 
 
   
@@ -126,11 +126,12 @@ deleteUser(userId: string): Observable<any> {
 }
  
 
-   updateProfile(body: any, formData: FormData): Observable<any> {
+   updateProfile(body: any): Observable<any> {
   const token = localStorage.getItem('token');
   const headers = { Authorization: `Bearer ${token}` };
   
-    return this.http.put(`${this.api}/auth/update-user`, body, { headers });
+    return this.http.put(`${this.api}/auth/update-profile`, body, 
+      { headers });
   }
 
 

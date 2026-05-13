@@ -28,11 +28,12 @@ export class AdminProfilComponent implements OnInit {
   successMessage = '';
   user: any;
   isFileUploadShcange: boolean = false;
+  toastr: any;
 
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    public authServ: AuthuserService
+    public authService: AuthuserService
    // private router: Router
   ) {
     // ✔️ FORMULARUL EXISTĂ IMEDIAT
@@ -44,8 +45,8 @@ export class AdminProfilComponent implements OnInit {
     });
   }
 
- ngOnInit(): void {
-  const userPayload = this.authServ.getUser();
+ngOnInit(): void {
+  const userPayload = this.authService.getUser();
    
   if (userPayload) {
     this.user = userPayload;
@@ -89,41 +90,42 @@ export class AdminProfilComponent implements OnInit {
     }
   }
 
-  async handleUpdate(): Promise<void> {
-    if (this.profileForm.invalid) {
-      this.errorMessage = 'Please fill out all required fields.';
-      return;
-    }
+  handleUpdate(): void {
+  if (this.profileForm.invalid) {
+    this.errorMessage = 'Please fill out all required fields.';
+    return;
+  }
 
-    const formData = new FormData();
-    formData.append('id', this.user._id);
-    formData.append('name', this.profileForm.get('name')?.value);
-    formData.append('email', this.profileForm.get('email')?.value);
-    formData.append('phone', this.profileForm.get('phone')?.value);
-    formData.append('address', this.profileForm.get('address')?.value);
+  this.isLoading = true;
+  const formData = new FormData();
+  
+  // Folosim getRawValue() sau mapăm manual
+  formData.append('id', this.user._id);
+  formData.append('name', this.profileForm.value.name);
+  formData.append('email', this.profileForm.value.email);
+  formData.append('phone', this.profileForm.value.phone);
+  formData.append('address', this.profileForm.value.address);
 
-    if (this.avatar) formData.append('avatar', this.avatar);
+  if (this.avatar) {
+    formData.append('avatar', this.avatar);
+  }
 
-    this.isLoading = true;
-
-    try {
-      const url = `${this.apiUrl}/v1/auth/update-profile`;
-      const response: any = await this.http.put(url, formData).toPromise();
-
-      if (response?.error) {
-        this.showMessage('error', response.error);
-      } else {
-        this.user = response.updateuser;
+  this.authService.updateProfile(formData).subscribe({
+    next: (response) => {
+      this.isLoading = false;
+      if (response?.updatedProfile) {
+        this.user = response.updatedProfile;
         localStorage.setItem('user', JSON.stringify(this.user));
         this.showMessage('success', 'Profile updated successfully!');
       }
-    } catch (error) {
-      this.showMessage('error', 'Something went wrong.');
-    } finally {
+    },
+    error: (err) => {
       this.isLoading = false;
+      this.showMessage('error', err.error?.message || 'Something went wrong.');
+      this.toastr.error('Update failed');
     }
-  }
-
+  });
+}
   showMessage(type: 'success' | 'error', msg: string) {
     if (type === 'success') this.successMessage = msg;
     else this.errorMessage = msg;
@@ -133,6 +135,8 @@ export class AdminProfilComponent implements OnInit {
       this.errorMessage = '';
     }, 3000);
   }
+//updatedProfile
+
 
 handleImgError(event: any) {
   event.target.src = 'assets/noPosts.jpeg'; // Заглушка, если файл не найден по URL

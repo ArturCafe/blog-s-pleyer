@@ -2,42 +2,46 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
 import { Post } from '../../models/post';
 import { Posts } from '../../models/posts';
+import { environment } from '../../../environments/environment';
+
+
 
 @Injectable({ providedIn: 'root' })
 
 export class PostService {
-
  
-
-
-
 
   constructor(private http: HttpClient) { }
 
-  private apiUrl = 'http://localhost:8080/api';
-  private api = 'http://localhost:8080/api/v1';
+ // private apiUrl = 'http://localhost:8080/api';
+  //private api = 'http://localhost:8080/api/v1';
+private apiUrl = environment.urlBackend;
+
+  deleteCommentById(id: string) {
+  // Запрос будет типа: /comments/123?skip=5&limit=5
+  return this.http.delete<any>(`${this.apiUrl}/v1/posts/delete-comments/${id}`);
+}
 
 
  getPostById(id: 
-  string): Observable<{
-
-}> {
+  string): Observable<{}> {
     return this.http.get<{ post: Post }>(`${this.apiUrl}/v1/posts/get-post/${id}`);
   }
 
+  /////
   createCommentsPost(formData: FormData): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/v1/posts/create-comment`, formData);
   }
 
-  getCommentsByPostId(postId: string): Observable<any> {
+ ////////////////////////////
  
-    return this.http.get<any>(`${this.apiUrl}/v1/posts/get-comments/${postId}`);
+getCommentsByPostId(postId: string, skip: number) {
+  // Запрос будет типа: /comments/123?skip=5&limit=5
+  return this.http.get<any>(`${this.apiUrl}/v1/posts/comments/${postId}?skip=${skip}&limit=5`);
+}
 
-  }
-  
 
 
   createVideoPost(formData: FormData): Observable<any> {

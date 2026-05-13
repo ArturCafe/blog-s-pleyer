@@ -43,12 +43,7 @@ fastify.register(fastifyStatic, {
   
 });
 
-// Для старых постов (используем decorateReply: false, чтобы не было ошибки)
-fastify.register(fastifyStatic, {
-  root: path.join(process.cwd(), 'public'),
-  prefix: '/public/',
-  decorateReply: false // <--- ЭТО РЕШАЕТ ОШИБКУ "already been added"
-});
+
 
 // 2. Обычный роут
 fastify.get('/', async (request, reply) => {

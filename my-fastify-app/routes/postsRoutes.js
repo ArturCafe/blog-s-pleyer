@@ -6,7 +6,6 @@
 
 
 import {
-
   createVideoController,
   createPhotoController,
   deletePostsController,
@@ -20,12 +19,11 @@ import {
   createCommentPostController,
   likePostController,
   getpostCommentaryController,
-
-
+ deleteCommentaryController
 } from "../controllers/postController.js"
 import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; // Импортируй свои проверки
 import multipart from '@fastify/multipart';
-
+import { likePostControllerSchema, createPostControllerSchema } from "../schemas/postSchema.js";
 
 
 export default async function postsRoutes(fastify, options) {
@@ -38,47 +36,25 @@ await fastify.register(multipart, {
   }
 });
 
-const likePostControllerSchema = {
-  params: {
-    type: 'object',
-    required: ['postId'],
-    properties: {
-      postid: { type: 'string' }
-    }
-  },
-  body: {
-    type: 'object',
-    required: ['userId'],
-    properties: {
-      userId: { type: 'string' }
-    }
-  },
-  response: {
-    201: {
-      type: 'object',
-      properties: {
-        message: { type: 'string' },
-        likes: { 
-          type: 'array', 
-          items: { type: 'string' } // массив ID пользователей, поставивших лайк
-        }
-      }
-    }
-  }
-};
 
 
+
+ //const { name, postedBy, description, category } = req.body;
 
 fastify.post(
   "/create-photopost", 
-  { preHandler: [verifyJWT, verifyAdmin] }, 
+  { preHandler: [verifyJWT, verifyAdmin],
+     schema: createPostControllerSchema 
+   }, 
   createPhotoController
 )
 
 
 
 fastify.post("/create-videopost",
-  { preHandler: [verifyJWT, verifyAdmin] }, 
+  { preHandler: [verifyJWT, verifyAdmin],
+    schema: createPostControllerSchema 
+   }, 
 createVideoController 
   );
 
@@ -89,13 +65,12 @@ fastify.delete("/delete-posts",
 
 fastify.get("/get-posts",  getPostsController);
 
-///v1/posts/getcategory-posts/${categoryId}?page=${page}&limit=${limit}`
+
 fastify.get("/getcategory-posts/:id", getPostsCategoryController);
-//
+
 
 fastify.get("/get-post/:id",  getPostIdController);
 
-///v1/posts/update-post
 fastify.put("/update-post/:id", updatePostController);
 
 
@@ -105,7 +80,6 @@ fastify.put("/create-comment",
   createCommentPostController
 );
 
-//api/v1/posts/like-post/id
 fastify.put(
   "/like-post/:postId",
     { preHandler: [verifyJWT],
@@ -114,8 +88,11 @@ fastify.put(
   likePostController
 );
 
+fastify.delete("/delete-comments/:id", 
+    { preHandler: [verifyJWT],},
+  deleteCommentaryController);
 
-fastify.get("/get-comments/:postId", getpostCommentaryController);
+fastify.get("/comments/:id", getpostCommentaryController);
 
 
 

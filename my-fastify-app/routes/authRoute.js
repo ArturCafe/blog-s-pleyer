@@ -41,79 +41,9 @@ export default async function authRoutes(fastify, options) {
   )   
   //update-profile
 fastify.put("/update-profile",
-  //  { preHandler: [verifyJWT, verifyAdmin] }, 
+   { preHandler: [verifyJWT, verifyAdmin] }, 
      updateUserController
   )   
-//update-user/${this.user._id}
+
 }
-
-/*
-
-import {
-  registerController,
-  loginController,
-} from "../controllers/authController.js";
-
-
- Схемы для типизации запросов и ответов
- 
-const registerSchema = {
-  body: {
-    type: 'object',
-    required: ['email', 'password'],
-    properties: {
-      username: { type: 'string' },
-      email: { type: 'string', format: 'email' },
-      password: { type: 'string', minLength: 6 },
-    },
-  },
-  response: {
-    201: {
-      type: 'object',
-      properties: {
-        token: { type: 'string' },
-        message: { type: 'string' }
-      }
-    }
-  }
-};
-
-const loginSchema = {
-  body: {
-    type: 'object',
-    required: ['email', 'password'],
-    properties: {
-      email: { type: 'string', format: 'email' },
-      password: { type: 'string' },
-    },
-  },
-};
-
-export default async function authRoutes(fastify, options) {
-  
-  // REGISTER: Добавляем объект schema для валидации body
-  fastify.post("/register", { schema: registerSchema }, registerController);
-
-  // LOGIN: Аналогично
-  fastify.post("/login", { schema: loginSchema }, loginController);
-
-  // TEST: Пример простой типизации ответа
-  fastify.get("/test", {
-    schema: {
-      response: {
-        200: {
-          type: 'object',
-          properties: {
-            message: { type: 'string' }
-          }
-        }
-      }
-    }
-  }, async (request, reply) => {
-    return { message: "Test route is working" };
-  });
-}
-
-*/
-
 

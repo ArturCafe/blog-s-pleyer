@@ -97,6 +97,10 @@ export const getPostsController = async (req, reply) => {
       postModel.countDocuments(filter),
       postModel.find(filter)
         .populate('category') // Если хочешь видеть названия категорий, а не только ID
+       .populate({
+      path: 'comments',
+     //populate: { path: 'postedBy', select: 'name avatar' } 
+    })
         .skip((page - 1) * pageSize)
         .limit(pageSize)
         .sort({ createdAt: -1 }) 
@@ -300,17 +304,19 @@ export const realtedPostController = async (req, res) => {
 
 
 
-
-
-
 export const getpostCommentaryController = async (req, res) => {
   try {
-    const postId = req.params.postId;
+    const postId = req.params.id;
+    // Получаем из запроса, сколько пропустить (по дефолту 0)
+    const skip = parseInt(req.query.skip) || 0; 
+    const limit = 5; // Жестко по 5, как ты хотел
 
-    // Obține comentariile postării și include automat datele despre utilizator
     const comments = await commentModel
       .find({ commentPost: postId })
-      .populate('userComment', 'name avatar email'); // specifici câmpurile dorite
+      .populate('userComment', 'name avatar email')
+      .sort({ createdAt: -1 }) // Обычно новые сверху, добавь если нужно
+      .skip(skip)   // Пропускаем те, что уже есть
+      .limit(limit); // Берем следующие 5
 
     const totalComments = await commentModel.countDocuments({ commentPost: postId });
 
@@ -318,6 +324,7 @@ export const getpostCommentaryController = async (req, res) => {
       success: true,
       comments,
       totalComments,
+      count: comments.length // чтобы фронту было легче проверять
     });
   } catch (error) {
     console.log(error);
@@ -325,6 +332,55 @@ export const getpostCommentaryController = async (req, res) => {
       message: "Error in fetching comments",
       error,
       success: false,
+    });
+  }
+};
+export const deleteCommentaryController = async (req, reply) => {
+  const { id } = req.params;
+  const userId = req.user._id; // Теперь это безопасно доступно благодаря verifyJWT
+
+
+  const comment = await commentModel.findById(id);
+  
+  if (!comment) return reply.code(404).send({ message: "Не найдено" });
+
+  // Проверка владельца или админа (role === 1)
+  if (comment.userComment.toString() !== userId.toString() && req.user.role !== 1) {
+    return reply.code(403).send({ message: "Нет доступа" });
+  }
+
+  await commentModel.findByIdAndDelete(id);
+  return { success: true };
+};
+
+
+// const userId = req.user._id;
+
+export const deleteCommentaryControllerr = async (req, reply) => {
+  try {
+    // Извлекаем id из параметров (например, /api/comment/:id)
+    const { id } = req.params; 
+
+    // Для одного ID используем findByIdAndDelete
+    const deletedComment = await commentModel.findByIdAndDelete(id);
+
+    if (!deletedComment) {
+      return reply.code(404).send({
+        success: false,
+        message: "Комментарий не найден."
+      });
+    }
+
+    return reply.code(200).send({
+      success: true,
+      message: "Комментарий успешно удален."
+    });
+
+  } catch (error) {
+    console.error(error);
+    return reply.code(500).send({
+      success: false,
+      message: "Ошибка сервера при удалении."
     });
   }
 };

@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class ComentaryFormComponent {
   @Input() value: string = '';
+ 
   @Output() valueChange = new EventEmitter<string>();
   @Output() submitForm = new EventEmitter<void>();
 

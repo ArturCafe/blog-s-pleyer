@@ -220,7 +220,7 @@ export const deleteUsersController = async (req, reply) => {
 export const updateUserController = async (req, reply) => {
   try {
     const  id  =  req.body.id?.value
-console.log(id);
+
 
     // 1. Ищем профиль (исправлено имя переменной на existingProfile для удобства)
     const existingProfile = await userModel.findById(id);

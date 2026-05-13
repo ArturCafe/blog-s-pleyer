@@ -28,8 +28,9 @@ const saveFile = async (file, uploadDir) => {
 
 
 export const createPhotoController = async (req, reply) => {
+  
   try {
-    const { name, postedBy, description, category } = req.body; // если используешь обычный JSON
+    // если используешь обычный JSON
     // Если используешь multipart (как в твоем примере с .value):
     const nameVal = req.body.name?.value;
     const postedByVal = req.body.postedBy?.value;
