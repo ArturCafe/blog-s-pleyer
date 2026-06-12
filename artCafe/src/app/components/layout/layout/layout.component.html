@@ -1,20 +1,50 @@
-<nav class="navbar navbar-expand-lg custom-bg fixed-top">
-  <div class="container-fluid">
-    <button 
-      class="navbar-toggler" 
-      type="button"
-      (click)="toggleSidebar()" 
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
+<nav class="navbar navbar-expand-lg custom-bg fixed-top shadow-sm"
 
-    <div class="collapse navbar-collapse" id="navbarContent"> 
+
+>
+  <div class="container-fluid align-items-start align-items-lg-center">
+    
+    <!-- ========================================== -->
+    <!-- 1. ВАРЬЯНТ ДЛЯ МОБИЛЬНОГО (ЭКРАН МИК)      -->
+    <!-- Все ссылки всегда открыты, слева и списком -->
+    <!-- ========================================== -->
+    <div class="d-flex flex-column d-lg-none gap-2 py-1 align-items-start">
+      <a routerLink="/" class="navbar-brand m-0 fw-bold">Home</a>
+      
+      <ng-container *ngIf="!authServ.isAuthenticated()">
+        <a routerLink="/register" class="nav-link text-dark fw-medium py-1">Register</a>
+        <a routerLink="/login" class="nav-link text-dark fw-medium py-1">Login</a>
+      </ng-container>
+
+      <ng-container *ngIf="authServ.isAuthenticated()">
+        <span class="navbar-text fw-bold text-primary py-1" *ngIf="user">{{ user.name }}</span>
+        <a *ngIf="isAdmin" routerLink="/admin/dashboard" class="nav-link text-dark fw-medium py-1">Dashboard</a>
+        <span (click)="handleLogout()" class="nav-link text-danger fw-semibold py-1" style="cursor: pointer;">Logout</span> 
+      </ng-container>
+     
+
+  <!-- ИСПРАВЛЕНО: Теперь кнопка вызывает метод Angular компонента -->
+  <span (click)="openSidebar()"class="nav-link text-dark fw-semibold py-1" style="cursor: pointer;">
+    <i class="fa fa-bars me-1"></i> open sideboard
+  </span>
+
+
+
+    </div>
+
+
+
+    <!-- ========================================== -->
+    <!-- 2. ОРИГИНАЛЬНЫЙ ВАРЬЯНТ ДЛЯ ПК (ЭКРАН МАРЕ) -->
+    <!-- Оставлен точно в том виде, как вы прислали -->
+    <!-- ========================================== -->
+    <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarContent"> 
       
       <a routerLink="/" class="navbar-brand">Home</a>
       
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0"> 
 
-        <ng-container  *ngIf="!authServ.isAuthenticated()">
+        <ng-container *ngIf="!authServ.isAuthenticated()">
           <li class="nav-item">
             <a routerLink="/register" class="nav-link">Register</a>
           </li>
@@ -24,29 +54,28 @@
         </ng-container>
 
         <ng-container *ngIf="authServ.isAuthenticated()">
+          <li class="nav-item">
+            <span class="navbar-brand" *ngIf="user">{{ user.name }}</span>
+          </li>
           
-         <li class="nav-item">
-          
-          <span class="navbar-brand" *ngIf="user">{{ user.name }}</span>
+          <li class="nav-item" *ngIf="isAdmin"> 
+            <a routerLink="/admin/dashboard" class="navbar-brand">Dashboard</a>
+          </li>
 
-        </li>
-    
-    <li class="nav-item" *ngIf="isAdmin" > 
-        <a routerLink="/admin/dashboard" class="navbar-brand">Dashboard</a>
-    </li>
+          <li class="nav-item">
+            <span (click)="handleLogout()" class="navbar-brand" style="cursor: pointer;">Logout</span> 
+          </li>
+        </ng-container>
 
-    <li class="nav-item">
-        <span (click)="handleLogout()" class="navbar-brand">Logout</span> 
-    </li>
-
-       </ng-container>
- 
       </ul>
-      </div>
+    </div>
+
   </div>
 </nav>
 
-<router-outlet></router-outlet>
+<!-- Обертка контента -->
+<main>
+  <router-outlet></router-outlet>
+</main>
 
 <app-footer></app-footer>
-

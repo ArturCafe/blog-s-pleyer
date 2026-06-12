@@ -9,7 +9,8 @@ import { CategoryService } from '../../../services/category/category.service';
 
 @Component({
   selector: 'app-createcategory',
-  imports: [CommonModule, AdminSideboardComponent, CategoryFormComponent],
+  imports: [CommonModule, 
+    AdminSideboardComponent, CategoryFormComponent],
   templateUrl: './createcategory.component.html',
   styleUrl: './createcategory.component.css'
 })

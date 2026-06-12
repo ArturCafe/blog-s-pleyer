@@ -1,0 +1,173 @@
+<div style="display: flex; height: 100vh; width: 100vw; overflow: hidden; background-color: #f8f9fa;">
+  
+  <!-- ЛЕВЫЙ САЙДБАР: Фиксированная ширина, не скроллится вместе со страницей -->
+  <div style="width: 280px; flex-shrink: 0; height: 100%; background: #ffffff; border-right: 1px solid #dee2e6; padding: 20px; overflow-y: auto;">
+    <app-sideboardedit></app-sideboardedit>
+  </div>
+
+  <!-- ПРАВЫЙ КОНТЕНТ: Занимает всё оставшееся место и независимо скроллится по вертикали -->
+  <div style="flex-grow: 1; height: 100%; padding: 100px; overflow-y: auto;">
+    
+    <h1 class="mb-4">Audios</h1>
+    
+    <div style="max-width: 95%;">
+      <!-- Сообщения об ошибках / успехе -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Индикатор загрузки -->
+      <div *ngIf="isLoading" class="d-flex justify-content-center my-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Таблица аудиозаписей -->
+      <div class="table-responsive" *ngIf="!isLoading && audios?.length > 0">
+        <table class="table table-hover align-middle" style="background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" style="width: 80px; padding-left: 15px;">Avatar</th>
+              <th scope="col">Name</th>
+              <th scope="col" style="width: 120px; text-align: center;">Update</th>
+              <th scope="col" style="width: 120px; text-align: center;">Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let audio of audios">
+              <!-- Обложка -->
+              <td style="padding-left: 15px;">
+                <img *ngIf="audio.coverUrl && audio.coverUrl !== 'default-cover.jpg'" 
+                     [src]="api + audio.coverUrl" 
+                     alt="cover" 
+                     class="rounded" 
+                     style="width:40px; height:40px; object-fit:cover;">
+                
+                <div *ngIf="!audio.coverUrl || audio.coverUrl === 'default-cover.jpg'" 
+                     class="bg-secondary text-white d-flex align-items-center justify-content-center rounded"
+                     style="width:40px; height:40px; font-size: 14px;">
+                  🎛️
+                </div>
+              </td>
+
+              <!-- Название -->
+              <td>
+                <span class="fw-bold text-dark">{{ audio.name }}</span>
+              </td>
+
+              <!-- Изменить -->
+              <td style="text-align: center;">
+                <button class="btn btn-sm btn-primary px-3" (click)="openEdit(audio)">
+                  Update
+                </button>
+              </td>
+
+              <!-- Удалить -->
+              <td style="text-align: center;">
+                <button class="btn btn-sm btn-danger px-3" (click)="handleDelete(audio._id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Заглушка -->
+      <div *ngIf="!isLoading && audios?.length === 0" class="text-center my-5 text-muted">
+        <p style="font-size: 16px;">No audios available.</p>
+      </div>
+
+    </div>
+  </div>
+<!--  modal update     -->
+    <ng-template [ngIf]="visible">
+                  <div class="modal show d-block" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content p-3">
+                        <button class="btn-close" (click)="closeModal()"></button>
+                        
+
+<div class="container-fluid p-3 dashboard">
+  <div class="row">
+    <!-- Кнопка мобильного меню -->
+    <div class="col-12 d-md-none text-end mb-2">
+      <button class="btn btn-outline-secondary" (click)="toggleSidebar()">
+        <i class="fa" [ngClass]="isSidebarVisible ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+    </div>
+
+    
+    
+    <!-- Контент -->
+    <div class="col-12 col-md-9" [class.offset-md-3]="isMobile && isSidebarVisible">
+     
+        <h4 class="mb-3">Update Audio</h4>
+
+        <!-- Выбор категории с проверкой загрузки -->
+        <div class="mb-3">
+          <select *ngIf="categories.length > 0; else loadingCats" class="form-select" [(ngModel)]="category">
+            <option value="" disabled selected>Click to select category</option>
+            <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+          </select>
+          
+          <ng-template #loadingCats>
+            <select class="form-select" disabled>
+              <option>Loading categories...</option>
+            </select>
+          </ng-template>
+        </div>
+
+        <!-- Загрузка файлов -->
+        <div class="mb-3">
+          <input
+            type="file"
+            class="form-control"
+            (change)="onFileChange($event)"
+            multiple
+            accept=" .mp3"
+          />
+          <small class="text-muted" *ngIf="audios">Selected: {{ audios.length }} file(s)</small>
+        </div>
+
+      <div class="mb-3">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="name"
+            placeholder="Write a name"
+          />
+        </div>
+
+        <!-- Кнопка действия -->
+        <div class="text-end">
+          <button class="btn btn-primary" (click)="handleUpdate()" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Creating...' : 'CREATE POST' }}
+          </button>
+        </div>
+
+
+      
+
+<div>
+ </div>
+
+    </div>
+  </div>
+</div> <!-- Не забудьте закрыть основной контейнер -->
+
+
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-backdrop fade show"></div>
+                </ng-template>
+
+</div>
+

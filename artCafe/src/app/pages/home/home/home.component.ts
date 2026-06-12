@@ -9,10 +9,12 @@ import { Category } from '../../../models/category';
 import { Post } from '../../../models/post';
 import { environment } from '../../../../environments/environment';
 import { SideboardComponent } from "../../../components/layout/sideboard/sideboard.component";
-import { PaginationComponent } from "../../../components/pagination/pagination.component";
+
 import { ContentCardComponent } from "../../../components/content-card/content-card.component";
 import { AuthuserService } from '../../../services/auth/authuser.service';
 import { SideboardService } from '../../../services/sideboard/sideboard.service';
+import { PaginationComponent } from '../../../components/pagination/pagination.component';
+
 
 @Component({
   selector: 'app-home',
@@ -29,7 +31,7 @@ import { SideboardService } from '../../../services/sideboard/sideboard.service'
 })
 export class HomeComponent implements OnInit {
 
-  currentPage: number = 1;
+  currentPage: number ;
   limit: number = 5;
   totalPosts: number = 0;
   totalPage: number = 0;
@@ -47,6 +49,7 @@ export class HomeComponent implements OnInit {
   commentaryes: any;
   handleSubmit: any;
   user: any = "";
+  page: any;
 
 
 
@@ -61,10 +64,9 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.sideboardService.isSideBarToogleVisible$.subscribe(value => {
-      this.isSideBarToogleVisible = value;
 
-    });
+
+    
   
 
  this.user = this.authService.getUser();
@@ -74,25 +76,14 @@ export class HomeComponent implements OnInit {
   } else {
     console.log('No user found or token expired');
   }
-    this.checkScreenSize();
+  
     this.loadCategories();
     this.loadPosts();
-  
+
   }
 
 
 
-
-  @HostListener('window:resize', [])
-  onResize(): void {
-    this.checkScreenSize();
-  }
-
-  @HostListener('window:scroll', [])
-  onWindowScroll(): void {
-    const scrollY = window.scrollY || window.pageYOffset;
-    this.isSidebarHidden = scrollY > 200;
-  }
 
   
   addLike(post: Post): void {
@@ -124,13 +115,7 @@ export class HomeComponent implements OnInit {
   }
   
 
-  checkScreenSize(): void {
-    this.isSmallScreen = window.innerWidth < 768;
-    if (!this.isSmallScreen) {
-      this.isSidebarVisible = true;
-    }
-  }
-
+ 
  
 
   loadCategories(): void {
@@ -139,16 +124,22 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  loadPosts(): void {
+
+ loadPosts(): void {
+
     this.loading = true;
     const offset = (this.currentPage - 1) * this.limit;
     const savedCategoryId = localStorage.getItem('selectedCategoryId');
-    const categoryId: string | undefined = savedCategoryId ? savedCategoryId : undefined;
+    const category: string | undefined = savedCategoryId ? savedCategoryId : undefined;
   
-    this.postService.getAll(offset, this.limit, categoryId).subscribe({
+    this.postService.getAll(offset, this.limit, category).subscribe({
+      
       next: (response) => {
         this.posts = response.posts || [];
         this.totalPosts = response.totalPosts;
+        this.currentPage = response.currentPage;
+
+        
         this.totalPage = Math.ceil(this.totalPosts / this.limit);
         this.loading = false;
       },
@@ -158,7 +149,6 @@ export class HomeComponent implements OnInit {
       }
     });
   }
-
 
 
   navigateToPost(id: string): void {
@@ -171,9 +161,12 @@ export class HomeComponent implements OnInit {
     this.loadPosts();
   }
 
-  onGoTo(page: number): void {
-    this.currentPage = page;
+onGoTo(page: number): void {
+  this.currentPage = page; // Actualizăm pagina curentă cu cea pe care s-a dat click
+  this.page = page;   
     this.loadPosts();
+    
+    
   }
 
   onNext(): void {

@@ -1,0 +1,68 @@
+<div 
+style="padding-top: 30px;  height: 100vh"
+class="container d-flex justify-content-between align-items-center">
+    <div class="container d-flex flex-column align-items-center py-4" style="margin-left: 5px;">
+      
+
+  <a *ngIf="user" href="#" class="mb-3">
+  <!-- Проверяем, что массив существует и в нём есть хотя бы один элемент -->
+  <img *ngIf="user.avatar && user.avatar.length > 0; else noAvatar"
+    
+       alt="User Avatar"
+       class="img-fluid rounded shadow-sm rounded-circle"
+       style="width: 65px; cursor: pointer;" />
+
+  <!-- Шаблон для пустой заглушки (если массив [] или равен null/undefined) -->
+  <ng-template #noAvatar>
+    <img src="assets/noPosts.jpeg"
+         alt="Default Avatar"
+         class="rounded-circle"
+         style="width: 95px;" />
+  </ng-template>
+</a>
+
+      <div class="menu-toggle d-lg-none mb-3" onclick="w3_open()">
+        <i class="fa fa-bars fa-2x"></i>
+      </div>
+  
+      <div class="text-center">
+        <h1><b> 
+
+       selectam lista  care  se va crea  din pesele alese
+
+        </b></h1>
+      </div>
+  
+      <div class="d-flex flex-column align-items-center mt-3">
+          
+
+        <div class="link-btn" routerLink="/mp3" tabindex="0" role="button">
+          <i class="fa fa-map-pin me-2"></i> link to mp3 :
+        </div>
+
+
+<div *ngIf="categories?.length > 0" 
+     style="max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 5px;"> 
+  
+  <div *ngFor="let category of categories" class="mb-2"> 
+    <div class="custom-btn" 
+   (click)="selectCategory(category)"
+         style="cursor: pointer; display: flex; align-items: center; width: 100%;"> 
+      <i class="fa fa-map-pin me-2" style="flex-shrink: 0;"></i> 
+      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        {{ category.name }}
+      </span> 
+    </div> 
+  </div>
+
+</div>
+
+
+
+
+       
+      </div>
+      
+    </div>
+  </div>
+  

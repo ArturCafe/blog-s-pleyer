@@ -1,0 +1,108 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Кнопка гамбургера для мобильных устройств -->
+    <div class="d-md-none p-2">
+      <button class="btn btn-link" (click)="toggleSidebar()">
+        <i class="fa fa-bars fa-2x"></i>
+      </button>
+    </div>
+
+    <!-- Боковая панель (Sidebar) -->
+    <div 
+      class="col-md-3"
+      [ngClass]="{ 'd-none': !isSidebarVisible && isSmallScreen }"
+      style="position: fixed; top: 64px; left: 0; height: calc(100vh - 50px); overflow-y: auto; z-index: 100; background-color: #f4f4f4;"
+    >
+      <app-sideboard></app-sideboard>
+    </div>
+
+    <!-- Основной контент -->
+    <div 
+      class="col-md-9" 
+      [style.marginLeft.px]="!isSmallScreen || isSidebarVisible ? 260 : 0"
+      style="padding-top: 120px; overflow-y: auto; height: 100vh;"
+    >
+      <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-lg-10">
+            
+            <h1>Manage Lists</h1>
+
+            <!-- Форма создания плейлиста -->
+            <div class="p-3 mb-4" style="max-width: 400px;">
+              <!-- ИСПРАВЛЕНО: Вызываем handleSubmit() вместо onSubmit() -->
+              <form (ngSubmit)="handleSubmit()">
+                <div class="mb-3">
+                  <!-- ИСПРАВЛЕНО: Свойство [(ngModel)] изменено с value на name -->
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="name"
+                    name="listName"
+                    placeholder="Enter list name"
+                    required
+                    [disabled]="loading"
+                  />
+                </div>
+                <div class="text-start">
+                  <!-- ИСПРАВЛЕНО: Убран инлайн-паддинг кнопки, блокирующий адаптивность -->
+                  <button 
+                    type="submit" 
+                    class="btn btn-primary w-100" 
+                    [disabled]="loading"
+                  >
+                    {{ loading ? 'Saving...' : 'Submit' }}
+                  </button>
+                </div>
+              </form>
+            </div>
+      
+            <!-- Таблица списков -->
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th style="width: 200px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let l of lists">
+                    <td class="align-middle">{{ l.name }}</td>
+                    <td>
+                      
+                      <button 
+                      class="btn btn-sm btn-outline-danger ms-2"
+                      (click)="handleDelete(l._id)"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+      
+            <!-- Модальное окно редактирования -->
+            <div *ngIf="visible">
+              <div class="modal show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+                <div class="modal-dialog">
+                  <div class="modal-content p-3">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Edit List</h5>
+                      <button type="button" class="btn-close" (click)="closeModal()"></button>
+                    </div>
+                    <div class="modal-body">
+                      <!-- Здесь будет инпут для редактирования -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>  
+    </div>
+  </div>
+</div>

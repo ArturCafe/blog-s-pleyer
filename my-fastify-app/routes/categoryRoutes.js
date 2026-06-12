@@ -35,7 +35,7 @@ fastify.put(
 );
 
 //getALl category
-fastify.get("/get-category", categoryController);
+fastify.get("/get", categoryController);
 
 
 //delete category

@@ -1,7 +1,6 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-
-
+import fastifyCookie from '@fastify/cookie';
 import connectDB from './config/db.js';
 import authRoutes from  './routes/authRoute.js'
 import postRoutes from './routes/postsRoutes.js';
@@ -12,18 +11,29 @@ import fastifyStatic from '@fastify/static';
 import fs from "fs";
 import path from "path";
 import fastifyJwt from '@fastify/jwt';
+import refreshRoutes from './routes/refreshtokenRoutes.js';
+import audioRoutes from './routes/audioRoutes.js';
+import  categoryAudioRoutes from './routes/categoryAudioRoutes.js'
 
 
 const fastify = Fastify({ logger: true });
 // Înregistrează-l înainte de rute
 await fastify.register(cors, { 
-   allowedHeaders: ["Content-Type", "Authorization"],
+allowedHeaders: [
+    'Origin', 
+    'X-Requested-With', 
+    'Content-Type', 
+    'Accept', 
+    'Authorization', 
+    'Access-Control-Allow-Origin', // Разрешаем этот заголовок явно
+    'Access-Control-Allow-Headers'
+  ],
   origin: "http://localhost:4200", // Portul tău de Angular
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 });
 
-
+fastify.register(fastifyCookie);
 
 fastify.register(fastifyJwt, {
   secret: process.env.JWT_SECRET //|| 'cheie-temporara-local'
@@ -51,12 +61,12 @@ fastify.get('/', async (request, reply) => {
 });
 
 
-
-fastify.register(authRoutes, { prefix: "/api/v1/auth" });
-fastify.register(postRoutes, { prefix: "/api/v1/posts" });
-fastify.register(categoryRoutes, {prefix: "/api/v1/category" });
-
-
+fastify.register(refreshRoutes, { prefix: "/api" });
+fastify.register(authRoutes, { prefix: "/api/auth" });
+fastify.register(postRoutes, { prefix: "/api/posts" });
+fastify.register(categoryRoutes, {prefix: "/api/category" });
+fastify.register(audioRoutes, { prefix: "/api/audios" });
+fastify.register(categoryAudioRoutes, { prefix: "/api/category-audios" });
 
 
 // 4. Запуск

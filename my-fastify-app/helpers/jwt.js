@@ -1,4 +1,4 @@
-import 'dotenv/config';
+
 import crypto from 'crypto';
 import 'dotenv/config';
 
@@ -19,7 +19,7 @@ export const verifyJWT = async (request, reply) => {
 
 export const verifyAdmin = async (request, reply) => {
   // Проверяем, совпадает ли email из токена с тем, что прописан в конфиге сервера
-  const isAdmin = request.user.email === process.env.ADMIN_SECRET_KEY;
+   const isAdmin = request.user.email === process.env.ADMIN_SECRET_KEY;
 
 
   if (!isAdmin) {

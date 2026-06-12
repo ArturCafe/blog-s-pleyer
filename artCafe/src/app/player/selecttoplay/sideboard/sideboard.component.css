@@ -1,0 +1,46 @@
+.custom-btn {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #212529;
+    background-color: #b3c8dd;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    margin-bottom: 0.5rem;
+    min-width: 200px;
+  }
+  .link-btn {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #101310;
+    background-color: #ebeab7;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    margin-bottom: 0.5rem;
+    min-width: 200px;
+  }
+  
+  .custom-btn:hover {
+    background-color: #615617;
+  }
+  
+  .link-btn:hover {
+    background-color: #7aca8e;
+  }
+  
+  .custom-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(108,117,125,.25);
+  }
+  

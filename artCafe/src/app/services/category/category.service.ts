@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Category } from '../../models/category';
 import { map, tap } from 'rxjs/operators';
-import { GetCategoriesResponse } from '../../models/get-categories-response';
 import { environment } from '../../../environments/environment';
 
 
@@ -19,7 +18,7 @@ export class CategoryService {
 private apiUrl = environment.urlBackend;
 
 getAll(): Observable<Category[]> {
-  return this.http.get<{ category: Category[] }>(`${this.apiUrl}/category/get-category`)
+  return this.http.get<{ category: Category[] }>(`${this.apiUrl}/category/get`)
     .pipe(map(response => response.category)); // Map to get the 'category' array
 }
 

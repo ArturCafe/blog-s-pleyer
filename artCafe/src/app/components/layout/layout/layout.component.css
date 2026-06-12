@@ -1,36 +1,25 @@
+/* Главный контейнер для страниц */
 main {
-    min-height: 170vh;
+  min-height: 100vh;
+  padding-top: 180px; /* Отступ для мобильного экрана, чтобы вертикальный список не перекрывал плеер */
+  box-sizing: border-box;
+}
+
+/* На экранах ПК (от 992px) возвращаем ваш стандартный компактный отступ */
+@media (min-width: 992px) {
+  main {
+    padding-top: 64px;
   }
-  .like-button {
-    cursor: pointer;
-  }
-  /* Stiluri personalizate pentru Navbar */
-.navbar {
-    padding: 0.5rem;
-  }
-  .navbar-nav {
-    display: flex;
-    justify-content: flex-end; /* Aliniază tot la dreapta */
-    cursor: pointer;
-  }
- 
-  .custom-bg {
-      background-color: #dbdada; /* Un gri închis */
-    }
-  .navbar-toggler {
-    border: none;
-  }
-  
-  .nav-item {
-    margin-right: 15px; /* Un mic spacing pentru elementele din navbar */
-  }
-  /* Stil pentru sidebar pe mobil */
-.sidebar-mobile {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  width: 260px;
-  height: calc(100vh - 64px);
-  background-color: #f8f9fa;
-  z-index: 1050;
+}
+
+.custom-bg {
+  background-color: #dbdada; /* Серый цвет фона */
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.nav-item {
+  margin-right: 15px;
 }

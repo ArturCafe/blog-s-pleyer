@@ -1,0 +1,26 @@
+/* Contact block inside the main content */
+.contactus {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+
+@media (min-width: 768px) {
+  .sidebar {
+    display: block !important;
+    width: 260px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa; /* Или ваш цвет фона сайдбара */
+    border-right: 1px solid #dee2e6;
+  }
+}

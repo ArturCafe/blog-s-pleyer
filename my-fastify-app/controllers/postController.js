@@ -1,5 +1,5 @@
 import categoryModel from "../models/categoryModel.js";
-import userModel from "../models/userModel.js";
+
 import { postModel} from "../models/postModel.js";
 import commentModel from "../models/commentModel.js";
 import fs from "fs";
@@ -63,54 +63,57 @@ export const getPostsCategoryController = async (req, reply) => {
 };
 
 
-
-
-
 export const getPostsController = async (req, reply) => {
-  try {
-    // В Fastify используем req.query
-    const { currentPage = 1, limit = 10, category, name } = req.query;
 
-    // 1. Парсим категории (Fastify может вернуть строку или массив)
+  try {
+
+    const { currentPage = 1, limit = 10, category, name } = req.query;
+    
+
     const categories = Array.isArray(category) 
       ? [...new Set(category)] 
       : (category ? [category] : []);
 
     const filter = {};
 
-    // 2. Фильтр по категориям
     if (categories.length > 0) {
       filter.category = { $in: categories };
     }
 
-    // 3. Фильтр по имени (поиск)
     if (name) {
       filter.name = new RegExp(name, 'i');
     }
 
-    // Преобразуем параметры пагинации в числа
-    const page = parseInt(currentPage, 10);
-    const pageSize = parseInt(limit, 10);
+    const page = parseInt(currentPage, 10) || 1;
+    const pageSize = parseInt(limit, 10) || 10;
 
-    // 4. Получаем общее количество и сами посты
+    // Делаем запросы к базе данных через вашу настоящую модель (postModel)
     const [postsCount, posts] = await Promise.all([
+
       postModel.countDocuments(filter),
+
       postModel.find(filter)
-        .populate('category') // Если хочешь видеть названия категорий, а не только ID
-       .populate({
-      path: 'comments',
-     //populate: { path: 'postedBy', select: 'name avatar' } 
-    })
+      
+        .populate({
+          path: 'category',
+          options: { strictPopulate: false } // Защита от ошибки 500
+        }) 
+
+        .populate({ 
+          path: 'comments',
+          options: { strictPopulate: false } // Посты загрузятся, даже если комментариев нет
+        })
+
         .skip((page - 1) * pageSize)
         .limit(pageSize)
-        .sort({ createdAt: -1 }) 
+        .sort({ createdAt: -1 })
+        .lean() // Обязательно для правильной JSON-сериализации в Fastify
     ]);
 
-   
     return reply.code(200).send({
       posts,
       totalPosts: postsCount,
-      totalPages: Math.ceil(postsCount / pageSize),
+      totalPages: Math.ceil(postsCount / pageSize) || 1,
       currentPage: page
     });
 
@@ -119,7 +122,6 @@ export const getPostsController = async (req, reply) => {
     return reply.code(500).send({ error: 'Internal server error' });
   }
 };
-
 
 
 
@@ -142,8 +144,6 @@ export const getPostIdController = async (req, reply) => {
     return reply.code(500).send({ error: 'Internal server error' });
   }
 };
-
-
 
 ////////////
 

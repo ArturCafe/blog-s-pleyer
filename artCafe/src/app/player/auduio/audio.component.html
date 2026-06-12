@@ -1,0 +1,96 @@
+
+<!-- Полноэкранный блок успеха -->
+<div *ngIf="successShow" class="success-overlay d-flex flex-column align-items-center justify-content-center">
+  <div class="card p-4 text-center shadow-lg animated-scale" style="max-width: 300px; border-radius: 15px;">
+    
+    <!-- Стильная CSS анимация успеха вместо картинки -->
+    <div class="success-checkmark mb-3">
+      <div class="check-icon">
+        <span class="icon-line line-tip"></span>
+        <span class="icon-line line-long"></span>
+        <div class="icon-circle"></div>
+        <div class="icon-fix"></div>
+      </div>
+    </div>
+
+    <h5 class="text-success fw-bold m-0">Post Created!</h5>
+  </div>
+</div>
+
+
+
+<div class="container-fluid p-3 dashboard">
+  <div class="row">
+    <!-- Кнопка мобильного меню -->
+    <div class="col-12 d-md-none text-end mb-2">
+      <button class="btn btn-outline-secondary" (click)="toggleSidebar()">
+        <i class="fa" [ngClass]="isSidebarVisible ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+    </div>
+
+    <!-- Сайдбар -->
+    <div style="margin-top: 50px"
+      class="col-md-3"
+      [ngClass]="{ 'd-none d-md-block': !isSidebarVisible && isMobile }">
+      <app-sideboard></app-sideboard>
+    </div>
+
+    <!-- Контент -->
+    <div class="col-12 col-md-9" [class.offset-md-3]="isMobile && isSidebarVisible">
+      <div class="card shadow p-4" style="margin-top: 50px;">
+        <h4 class="mb-3">Create Audio</h4>
+
+        <!-- Выбор категории с проверкой загрузки -->
+        <div class="mb-3">
+          <select *ngIf="categories.length > 0; else loadingCats" class="form-select" [(ngModel)]="category">
+            <option value="" disabled selected>Click to select category</option>
+            <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+          </select>
+          
+          <ng-template #loadingCats>
+            <select class="form-select" disabled>
+              <option>Loading categories...</option>
+            </select>
+          </ng-template>
+        </div>
+
+        <!-- Загрузка файлов -->
+        <div class="mb-3">
+          <input
+          #fileInput
+            type="file"
+            class="form-control"
+            (change)="onFileChange($event)"
+            multiple
+            accept=" .mp3"
+          />
+          <small class="text-muted" *ngIf="audios">Selected: {{ audios.length }} file(s)</small>
+        </div>
+
+        <div class="mb-3">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="name"
+        placeholder="Leave empty to use file name" 
+          />
+        </div>
+
+
+        <!-- Кнопка действия -->
+        <div class="text-end">
+          <button class="btn btn-primary" (click)="createPost()" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Creating...' : 'CREATE POST' }}
+          </button>
+        </div>
+
+
+      </div>
+
+<div>
+ </div>
+
+    </div>
+  </div>
+</div> <!-- Не забудьте закрыть основной контейнер -->

@@ -21,51 +21,69 @@ private apiUrl = environment.urlBackend;
 
   deleteCommentById(id: string) {
   // Запрос будет типа: /comments/123?skip=5&limit=5
-  return this.http.delete<any>(`${this.apiUrl}/v1/posts/delete-comments/${id}`);
+  return this.http.delete<any>(`${this.apiUrl}/posts/delete-comments/${id}`);
 }
 
 
  getPostById(id: 
   string): Observable<{}> {
-    return this.http.get<{ post: Post }>(`${this.apiUrl}/v1/posts/get-post/${id}`);
+    return this.http.get<{ post: Post }>(`${this.apiUrl}/posts/get-post/${id}`);
   }
 
   /////
-  createCommentsPost(formData: FormData): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/v1/posts/create-comment`, formData);
+ createCommentsPost(formData: FormData): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/posts/create-comment`, formData);
   }
 
  ////////////////////////////
  
 getCommentsByPostId(postId: string, skip: number) {
   // Запрос будет типа: /comments/123?skip=5&limit=5
-  return this.http.get<any>(`${this.apiUrl}/v1/posts/comments/${postId}?skip=${skip}&limit=5`);
+  return this.http.get<any>(`${this.apiUrl}/posts/comments/${postId}?skip=${skip}&limit=5`);
 }
 
 
 
   createVideoPost(formData: FormData): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/v1/posts/create-videopost`, formData);
+    return this.http.post<any>(`${this.apiUrl}/posts/create-videopost`, formData);
   }
 
   createPhotoPost( formData: FormData): Observable<any> {
 
     
-    return this.http.post<any>(`${this.apiUrl}/v1/posts/create-photopost`, formData);
+    return this.http.post<any>(`${this.apiUrl}/posts/create-photopost`, formData);
   }
 
+getAll(offset: number, limit: number, category?: string, name?: string): Observable<any> {
+    // Формируем объект с параметрами
+    const queryParams: { [key: string]: string } = {
+      currentPage: (Math.floor(offset / limit) + 1).toString(),
+      limit: limit.toString()
+    };
+
+    // Добавляем фильтры только если в них есть реальный текст
+    if (category?.trim()) queryParams['category'] = category;
+    if (name?.trim()) queryParams['name'] = name;
+
+    // Передаем объект напрямую в HttpParams
+    const params = new HttpParams({ fromObject: queryParams });
+
+    return this.http.get<any>(`${this.apiUrl}/posts/get-posts`, { params });
+}
 
 
-
+/*
   getAll(offset: number, limit: number,categoryId?: string, name?: string): Observable<any> {
+   
     const params = new HttpParams()
       .set('currentPage', (offset / limit + 1).toString())  // Calculate page number
       .set('limit', limit.toString())
         .set('category', categoryId || '')                    // Optional category filter
       .set('name', name || '');                              // Optional search term for name
 
-    return this.http.get<any>(`${this.apiUrl}/v1/posts/get-posts`, { params });
+    return this.http.get<any>(`${this.apiUrl}/posts/get-posts`, { params });
   }
+*/
 
 
   getPostsCategory(categoryId: string, page: number = 1,
@@ -75,43 +93,36 @@ getCommentsByPostId(postId: string, skip: number) {
     console.log(categoryId);
 
     return this.http.get<Posts>(
-      `${this.apiUrl}/v1/posts/getcategory-posts/${categoryId}?page=${page}&limit=${limit}`
+      `${this.apiUrl}/posts/getcategory-posts/${categoryId}?page=${page}&limit=${limit}`
     );
   }
 
 
   updatePost(id: string, formData: FormData): Observable<any> {
-    return this.http.put(`${this.apiUrl}/v1/posts/update-post/${id}`, formData);
+    return this.http.put(`${this.apiUrl}/posts/update-post/${id}`, formData);
   }
 
   updateVideo(id: string, formData: FormData): Observable<any> {
-    return this.http.put(`${this.apiUrl}/v1/posts/update-video/${id}`, formData);
+    return this.http.put(`${this.apiUrl}/posts/update-video/${id}`, formData);
   }
 
 
-
   deletePost(id: string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/v1/posts/delete-post/${id}`);
+    return this.http.delete(`${this.apiUrl}/posts/delete-post/${id}`);
   }
 
   // Metoda pentru ștergerea posturilor multiple
   deletePosts(selectedIds: string[]): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/v1/posts/delete-posts`, {
+    return this.http.delete(`${this.apiUrl}/posts/delete-posts`, {
       body: { selectedIds }
     });
   }
 
-
-
 onLikeService(postId: string, userId: string) {
-  return this.http.put<Post>(`${this.apiUrl}/v1/posts/like-post/${postId}`, 
+  return this.http.put<Post>(`${this.apiUrl}/posts/like-post/${postId}`, 
     { userId });
 }
 
   
-
-
-
-
 
 }

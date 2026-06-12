@@ -1,22 +1,22 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class SideboardService {
+  private isOpenSubject = new BehaviorSubject<boolean>(false);
+  isOpen$ = this.isOpenSubject.asObservable();
 
-  private isSideBarToogleVisible = new BehaviorSubject<boolean>(false);
-  isSideBarToogleVisible$ = this.isSideBarToogleVisible.asObservable();
-
-  toggleSidebar() {
-    const current = this.isSideBarToogleVisible.getValue();
-    this.isSideBarToogleVisible.next(!current);
+  open(): void {
+    this.isOpenSubject.next(true);
   }
 
-  showSidebar() {
-    this.isSideBarToogleVisible.next(true);
+  close(): void {
+    this.isOpenSubject.next(false);
   }
 
-  hideSidebar() {
-    this.isSideBarToogleVisible.next(false);
+  toggle(): void {
+    this.isOpenSubject.next(!this.isOpenSubject.value);
   }
 }

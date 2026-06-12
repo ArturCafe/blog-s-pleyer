@@ -1,57 +1,134 @@
-/* Sidebar stilizat */
-.sideboard {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  width: 250px;
-  height: calc(100vh - 64px);
-  background-color: #f4f4f4;
-  z-index: 100;
-  overflow-y: auto;
-  transition: transform 0.3s ease-in-out;
-}
-
-/* Sidebar ascuns (când este toggle) */
-.sideboard.hidden {
-  transform: translateX(-100%);
-}
-
-/* Când sidebar-ul este ascuns, extindem content-ul */
-.main-content {
-  transition: all 0.3s ease;
-  padding-top: 80px; /* Ajustează pentru marginea de sus */
-  padding-left: 0;
-}
-
-.main-content.shift {
-  margin-left: 0;
-  width: 100%; /* Content-ul să ocupe întreaga lățime */
-}
-/* Stil pentru sidebar pe mobil */
-
-/* Responsivitate pe mobil */
-@media (max-width: 767px) {
-  .sideboard {
-    display: none; /* Sidebar-ul nu apare pe mobil */
-  }
-
-.sidebar-mobile {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  width: 260px;
-  height: calc(100vh - 64px);
+/* ==========================================
+   📦 Главный контейнер-обертка (Родитель)
+   ========================================== */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 65px); /* Автоматический рост вниз до футера */
+  width: 100vw;
   background-color: #f8f9fa;
-  z-index: 1050;
+  box-sizing: border-box;
+  align-items: stretch; /* Сайдбар и контент имеют одинаковую высоту на ПК */
 }
 
+/* ==========================================
+   💻 Стили для ПК (Экран от 768px и больше)
+   ========================================== */
+@media (min-width: 768px) {
+   /* Правая рабочая зона с контентом */
+  .main-content {
+    flex-grow: 1;
+    padding: 40px 100px;
+    box-sizing: border-box;
+    height: auto;
+    
+    /* Activează Flexbox pentru a ordona elementele pe verticală */
+    display: flex;
+    flex-direction: column;
+  }
 
-  .content {
-    padding-top: 4px;  /* Asigură-te că este aceeași înălțime ca și navbar-ul */
-    padding-left: 15px; /* Margină mică pe mobil */
-    padding-right: 15px; /* Margină mică pe mobil */
-  /*   background-color: yellow; Testăm să vedem dacă media query-ul se aplică */
+  /* Карточка плеера/постов на ПК */
+  .sticky-content-card {
+    display: block;
+    position: relative; 
+    margin-bottom: 50px; /* 🔥 Жесткий и стабильный отступ в 50px снизу */
+    width: 100%;
+  }
+  
+ 
+
+  /* Сайдбар на ПК */
+  .desktop-sidebar {
+    width: 280px; 
+    flex-shrink: 0; 
+    background-color: #c6d1dd;
+    border-right: 1px solid #dee2e6; 
+    padding: 20px;
+    box-sizing: border-box;
+    height: auto; 
+  }
+
+  /* 🎯 ГАРАНТИЯ ЧИСТОТЫ: Полностью прячем мобильные шторки на ПК-экране */
+  .sidenav-mobile,
+  .mobile-sidebar-content {
+    display: none !important;
   }
 }
 
+/* ==========================================
+   📱 Адаптивность (Маленький экран / Мобильные)
+   ========================================== */
+@media (max-width: 767px) {
+  
+  /* Перестраиваем flex-ряд в вертикальный стек */
+  .app-layout {
+    display: block !important;
+    width: 100vw !important;
+    overflow-x: hidden;
+  }
+  
+  /* Полностью скрываем десктопную панель на мобилке */
+  .desktop-sidebar {
+    display: none !important;
+  }
 
+  /* Контент на мобильном телефоне занимает всю ширину */
+  .main-content {
+    padding: 20px 15px !important;
+    width: 100% !important;
+    text-align: center;
+  }
+
+    .sticky-content-card {
+    /* ... restul proprietăților mobile ... */
+    margin: 15px auto 50px auto !important; /* Adaugă 50px în partea de jos și pe mobil */
+  }
+
+
+  /* Пагинация на мобильных устройствах */
+  app-pagination {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* 🎯 Стили выезжающей мобильной шторки */
+  .sidenav-mobile {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background-color: #111; 
+    z-index: 1050; 
+    width: 0; 
+    overflow-x: hidden;
+    overflow-y: auto;
+    visibility: hidden;
+    transition: width 0.3s ease, padding 0.3s ease, visibility 0.3s ease;
+  }
+  
+  /* Класс, добавляемый через [ngClass] при нажатии на кнопку в навбаре */
+  .sidenav-mobile.open {
+    width: 100vw; 
+    padding: 20px;
+    visibility: visible;
+  }
+  
+  /* Крестик для закрытия меню */
+  .closebtn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    display: block !important;
+  }
+
+  .mobile-sidebar-content {
+    display: block !important;
+    margin-top: 50px; 
+    width: 100%;
+  }
+}

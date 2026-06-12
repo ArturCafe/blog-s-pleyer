@@ -3,7 +3,7 @@ import { createReadStream, createWriteStream } from 'node:fs';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { postModel } from "../models/postModel.js";
-import userModel from "../models/userModel.js";
+import User from '../models/userModel.js';
 
 
 
@@ -93,7 +93,7 @@ export const createVideoController = async (req, reply) => {
     }
 
     // 3. Проверка пользователя (лучше сделать до обработки тяжелых видео)
-    const user = await userModel.findById(postedBy);
+    const user = await User.findById(postedBy);
     if (!user) {
       return reply.code(404).send({ error: "User not found" });
     }
@@ -133,72 +133,7 @@ export const createVideoController = async (req, reply) => {
     });
   }
 };
-////////////////
-/*
- export const updatePostController = async (req, reply) => {
-  try {
-    const { id } = req.params; // Presupunând că trimiți ID-ul în URL
-    const uploadDir = path.join(process.cwd(), 'uploads/photo');
 
-    // 1. Găsim postarea existentă
-    const existingPost = await postModel.findById(id);
-    if (!existingPost) {
-      return reply.code(404).send({ success: false, message: "Post not found" });
-    }
-
-    // 2. Extragem datele din multipart (Fastify-multipart)
-    const updateData = {
-      name: req.body.name?.value || existingPost.name,
-      postedBy: req.body.postedBy?.value || existingPost.postedBy,
-      description: req.body.description?.value || existingPost.description,
-      category: req.body.category?.value || existingPost.category,
-    };
-
-    // 3. Gestionăm pozele noi dacă există
-    const photoData = req.body.photo;
-    if (photoData) {
-      const files = Array.isArray(photoData) ? photoData : [photoData];
-      let newPhotoPaths = [];
-
-      for (const file of files) {
-        if (file.file) { // Verificăm dacă este într-adevăr un fișier
-          const fileName = await saveFile(file, uploadDir);
-          newPhotoPaths.push(fileName);
-        }
-      }
-
-      if (newPhotoPaths.length > 0) {
-        // Ștergem pozele vechi de pe disc
-        if (existingPost.photo && existingPost.photo.length > 0) {
-          await Promise.all(existingPost.photo.map(async (oldFileName) => {
-            const oldPath = path.join(uploadDir, oldFileName);
-            try {
-              await fs.unlink(oldPath);
-            } catch (err) {
-              console.error(`Nu s-a putut șterge fișierul vechi: ${oldFileName}`);
-            }
-          }));
-        }
-        // Actualizăm array-ul de poze cu cele noi
-        updateData.photo = newPhotoPaths;
-      }
-    }
-
-    // 4. Salvăm modificările în DB
-    const updatedPost = await postModel.findByIdAndUpdate(id, updateData, { new: true });
-
-    return reply.send({ 
-      success: true, 
-      message: "Post updated successfully", 
-      updatedPost 
-    });
-
-  } catch (error) {
-    console.error("Update Error:", error);
-    return reply.code(500).send({ success: false, error: error.message });
-  }
-};
-*/
 export const updatePostController = async (req, reply) => {
   try {
     const { id } = req.params;

@@ -6,8 +6,9 @@ export const environment = {
   production: false,
   secret:'winopapa',
   client:'123456789',
-  urlBackend:'http://10.255.112.116:8080/api',
-  url:'http://localhost:8080/api'
+  urlBackend:'http://localhost:8080/api',
+  url:'http://localhost:8080/api',
+  urlA:'http://localhost:8080'
 };
 
 /*

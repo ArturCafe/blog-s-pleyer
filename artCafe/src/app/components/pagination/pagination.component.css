@@ -57,7 +57,7 @@
     display: flex;
     justify-content: center; /* aliniază pe orizontală */
     align-items: center;     /* aliniază pe verticală, dacă e nevoie */
-    height: 100vh;           /* doar dacă vrei în mijlocul paginii complet */
+    height: 10vh;           /* doar dacă vrei în mijlocul paginii complet */
   }
   
   

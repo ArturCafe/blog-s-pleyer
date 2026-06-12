@@ -20,7 +20,14 @@ import { UsersComponent } from './admin/pages/users/users.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { AdminProfilComponent } from './admin/pages/admin-profil/admin-profil.component';
 import { AdminPostComponent } from './admin/pages/admin-post/admin-post.component';
-
+import { Mp3Component } from './player/mp3/mp3.component';
+import { AudioComponent } from '../app/player/auduio/audio.component';
+import { EditdelitComponent } from './player/editdelit/editdelit.component';
+import { CategoryAudiComponent } from './player/category-audi/category-audi.component';
+import { SelecttoplayComponent } from './player/selecttoplay/selecttoplay.component';
+import { AudiolistComponent } from './player/audiolist/audiolist.component';
+import { CreatelistComponent } from './player/createlist/createlist.component';
+import { ListIdComponent } from './player/list-id/list-id.component';
 
 
 
@@ -35,7 +42,17 @@ export const routes: Routes = [
             {path:'post/:id',component: PostIdComponent, canActivateChild:[NoguarduserGuard]},
             {path:'contact',component: ContactComponent, canActivateChild:[NoguarduserGuard]},
             {path:'contact/:id',component: ContactComponent, canActivateChild:[NoguarduserGuard]},
-     
+           
+            {path:'mp3',  component: Mp3Component, canActivateChild:[NoguarduserGuard]},
+            
+            {path:'create-audio', component: AudioComponent},
+            {path:'edite-delite', component: EditdelitComponent},
+            {path:'category-audio/:id', component: CategoryAudiComponent},
+            {path:'make-playlists', component: SelecttoplayComponent},
+            {path:'audio-lists', component: AudiolistComponent},
+            {path:'create-lists', component: CreatelistComponent},
+            {path:'list/:id', component: ListIdComponent},
+
          ]    
       
     },
@@ -43,14 +60,16 @@ export const routes: Routes = [
    {path:'admin',component: AdminLayoutComponent,/*canActivate:[GuardadminGuard],*/
 
         children:[
-
+       
            {path:'dashboard', component: AdminDasboardComponent},
            {path:'create-category', component: CreatecategoryComponent},
            {path:'create-post', component: CreatePostComponent},
+       
            {path:'create-video-post', component: CreateVideoPostsComponent},
            {path:'admin-posts', component: PostsAdminComponent},
            {path:'category-posts/:id', component: PostsCategoryComponent},
            {path:'post-admin/:id', component: AdminPostComponent},
+      
            {path:'profile-admin', component: AdminProfilComponent},
            {path:'users', component: UsersComponent},
           

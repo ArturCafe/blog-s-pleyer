@@ -1,0 +1,102 @@
+/* ==========================================
+   Базовые стили для меню (общие для всех экранов)
+   ========================================== */
+.sidenav {
+   flex-shrink: 0; 
+  position: fixed;
+  left: 0;
+  height: 100vh;
+  z-index: 1050; /* Поверх основного контента */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+   overflow-y: auto !important; 
+  transition: width 0.3s ease, padding 0.3s ease, visibility 0.3s ease, top 0.3s ease;
+}
+
+/* ==========================================
+   📱 МОБИЛЬНАЯ ВЕРСИЯ (экран меньше 768px)
+   ========================================== */
+@media (max-width: 767px) {
+  .sidenav {
+    top: 0; /* На мобильных меню открывается от самого верха */
+    width: 0;
+    padding: 0;
+    background-color: #111; /* Темный фон для мобильного меню */
+    overflow-x: hidden;
+    overflow-y: auto;
+    visibility: hidden;
+  }
+  
+  /* Когда меню открыто на весь экран */
+  .sidenav.open {
+    width: 100vw;
+    padding: 20px;
+    visibility: visible;
+  }
+  
+  /* Кнопка закрытия (крестик) на мобильных */
+  .closebtn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 40px;
+    cursor: pointer;
+    line-height: 1;
+    display: block !important; /* Гарантируем видимость на мобильном */
+  }
+}
+
+/* ==========================================
+   💻 ВЕРСИЯ ДЛЯ ПК (экран 768px и больше)
+   ========================================== */
+@media (min-width: 768px) {
+  .sidenav {
+    top: 65px; /* Отступ сверху под ваш Navbar/шапку */
+     flex-shrink: 0; 
+    width: 280px !important;
+    padding: 20px;
+    visibility: visible;
+ 
+      overflow-y: auto !important; 
+    background-color: hsl(0, 17%, 98%); /* Светлый фон для ПК */
+
+  }
+  
+  /* Прячем кнопку закрытия на ПК */
+  .closebtn {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   Стили для кнопок категорий
+   ========================================== */
+.custom-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #212529;
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 8px;
+  width: 100%;
+  max-width: 280px;
+  transition: background-color 0.2s ease;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.custom-btn:hover {
+  background-color: #e2e6ea;
+}
+
+.custom-btn.active-category {
+  background-color: #343a40;
+  color: white;
+  border-color: #343a40;
+}

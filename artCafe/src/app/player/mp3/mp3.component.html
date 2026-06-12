@@ -1,0 +1,110 @@
+<div class="container-fluid"
+(touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)"
+>
+  <div class="row flex-nowrap"> <!-- Добавлен flex-nowrap, чтобы сайдбар и контент не ломались -->
+    
+    <!-- Сайдбар -->
+    <div 
+    class="sidebar" [class.active]="isSidebarVisible && isSmallScreen" style="width: 260px; flex-shrink: 0;"
+   >
+      <app-sideboard></app-sideboard>
+    </div>
+
+    <!-- Основной контент (Плеер) -->
+    <div class="col p-0 flex-grow-1">
+      
+      <!-- Мобильная кнопка меню -->
+      <div class="d-md-none p-2">
+        <button class="btn btn-link text-dark" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+          <i class="fa fa-bars fa-2x">s</i>
+        </button>
+      </div>
+
+      <!-- Контейнер плеера (mx-auto выравнивает его строго по центру доступной области) -->
+        <!-- Убран mt-5, вместо него задан точный отступ сверху через style -->
+<div class="container mb-4 mx-auto" style="max-width: 600px; margin-top: 78px;">
+
+  
+        <!-- Шапка -->
+        <div class="bg-primary text-white p-3 rounded-top shadow-sm text-center">
+          <h1 class="h5 mb-0 fw-bold">Personal Player</h1>
+        </div>
+
+        <!-- Плейлист -->
+        <div class="bg-body-tertiary border-start border-end p-3" style="min-height: 250px; max-height: 350px; overflow-y: auto;">
+          <h3 class="h6 text-uppercase text-secondary fw-semibold mb-3 border-bottom pb-2">Playlist</h3>
+         
+          <div class="list-group" *ngIf="files && files.length > 0">
+            <button *ngFor="let file of files; let i = index" (click)="openFile(file, i)"
+              class="list-group-item list-group-item-action border-0 mb-1 rounded d-flex align-items-center justify-content-between py-2 px-3"
+              [ngClass]="{ 'bg-primary-subtle text-primary-emphasis fw-medium': currentFile.index === i }">
+              
+              <div class="d-flex align-items-center text-truncate me-2">
+                <i class="fas fa-volume-up text-primary me-2" *ngIf="currentFile.index === i && !state?.error"></i>
+                <i class="fas fa-music text-muted me-2" *ngIf="currentFile.index !== i || state?.error"></i>
+                
+                <div class="text-truncate text-start"  >
+                  <span class="d-block text-truncate mb-0 fw-semibold small"
+               
+                  >{{ file.name }}</span>
+                  <small class="text-muted d-block text-truncate">by {{ file.artist }}</small>
+                </div>
+              </div>
+              <span class="badge bg-danger text-uppercase" *ngIf="currentFile.index === i && state?.error">ERROR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Панель управления -->
+        <div class="bg-primary text-white p-3 rounded-bottom shadow-sm">
+          <div class="d-flex align-items-center justify-content-between mb-2 small opacity-75">
+            <span>{{ state?.readableCurrentTime || '0:00' }}</span>
+            <span>{{ state?.readableDuration || '0:00' }}</span>
+          </div>
+
+          <div class="mb-3 position-relative d-flex align-items-center">
+            <input type="range" min="0" [max]="state?.duration" step="1" [value]="state?.currentTime" 
+              (input)="onSliderChangeEnd($event)" 
+              [disabled]="state?.error || currentFile.index === undefined"
+              class="form-range" aria-label="Timeline" />
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between gap-2" *ngIf="state">
+            <div class="d-flex align-items-center gap-1">
+              <button class="btn btn-link text-white p-2 border-0 opacity-hover" [disabled]="isFirstPlaying()" (click)="previous()" aria-label="Previous">
+                <i class="fas fa-step-backward fa-lg"></i>
+              </button>
+              
+              <button class="btn btn-light text-primary rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm" 
+                style="width: 42px; height: 42px;" 
+                (click)="play()" [disabled]="state?.error" *ngIf="!state?.playing" aria-label="Play">
+                <i class="fas fa-play">play</i>
+              </button>
+              <button class="btn btn-light text-primary rounded-circle d-flex align-items-center justify-content-center p-0 shadow-sm" 
+                style="width: 42px; height: 42px;" 
+                (click)="pause()" *ngIf="state?.playing" aria-label="Pause">
+                <i class="fas fa-pause">pause</i>
+              </button>
+
+              <button class="btn btn-link text-white p-2 border-0 opacity-hover" (click)="stop()" aria-label="Stop">
+                <i class="fas fa-stop fa-lg"></i>
+              </button>
+              <button class="btn btn-link text-white p-2 border-0 opacity-hover" [disabled]="isLastPlaying()" (click)="next()" aria-label="Next">
+                <i class="fas fa-step-forward fa-lg"></i>
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 flex-grow-1 ms-3" style="max-width: 130px;">
+              <i class="fas fa-volume-up small opacity-75">vollume</i>
+              <input type="range" min="0" max="1" step="0.01" [value]="state?.volume" 
+                (input)="onVolumeChange($event)" 
+                class="form-range form-range-sm white-thumb" aria-label="Volume" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

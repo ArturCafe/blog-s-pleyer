@@ -1,0 +1,193 @@
+<div  
+ style="display: flex;
+  height: 100vh; width: 100vw; overflow: hidden; background-color: #f8f9fa;">
+  
+  <!-- ЛЕВЫЙ САЙДБАР -->
+  <div style="width: 280px; flex-shrink: 0; height: 100%; background: #ffffff; border-right: 1px solid #dee2e6; padding: 20px; overflow-y: auto;">
+    <app-sideboard 
+ (categorySelected)="onCategoryChanged($event)">
+  ></app-sideboard>
+
+  </div>
+
+  <!-- ПРАВЫЙ КОНТЕНТ -->
+  <div style="flex-grow: 1; height: 100%; padding: 40px 100px; overflow-y: auto;">
+
+    <!-- СЛАЙДЕР: ОТОБРАЖАЕТСЯ ТОЛЬКО КОГДА НЕТ ЗАГРУЗКИ И ЕСТЬ ДАННЫЕ -->
+    <div class="carousel slide container mb-5" *ngIf="!isLoading && lists && lists.length > 0">
+      
+      <!-- Основные полноразмерные изображения -->
+      <div class="carousel-inner position-relative" style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+        
+        <div *ngFor="let list of lists; let i = index" 
+             class="carousel-item" 
+             [class.active]="i === activeIndex">
+          
+          <!-- Счетчик страниц -->
+          <div class="position-absolute top-0 start-0 m-3 text-white bg-dark bg-opacity-50 px-2 py-1 rounded" style="z-index: 10;">
+            {{ i + 1 }} / {{ lists.length }}
+          </div>
+          
+          <!-- Умная обложка: если есть изображение — выводим его, если нет — красивый градиент-заглушку -->
+          <img *ngIf="list.coverUrl" [src]="api + list.coverUrl" class="d-block w-100" style="max-height: 400px; object-fit: cover;" [alt]="list.name">
+          
+          <div *ngIf="!list.coverUrl" class="d-flex align-items-center justify-content-center w-100 text-white" 
+               style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="text-center">
+              <span style="font-size: 64px;">🎵</span>
+              <h3 class="mt-2 opacity-75">{{ list.name }}</h3>
+            </div>
+          </div>
+          
+          <!-- Описание слайда + Кнопка добавления -->
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded py-2 px-3">
+            <button class="btn btn-sm btn-success me-2" (click)="postList(list._id)" *ngIf="audios && audios[i]">
+              {{'+ Add to playlist' }}
+            </button>
+            <span class="fw-bold align-middle">{{ list.name }}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Кнопки управления (Стрелки Назад и Вперед) -->
+      <button class="carousel-control-prev" type="button" (click)="prevSlide()">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" (click)="nextSlide()">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+      <!-- Сетка миниатюр -->
+      <div class="row g-2 mt-2">
+        <div *ngFor="let list of lists; let i = index" class="col-2">
+          <!-- Миниатюра-картинка или миниатюра-градиент -->
+          <img *ngIf="list.coverUrl" [src]="api + list.coverUrl" 
+               class="img-fluid img-thumbnail opacity-75"
+               [class.active]="i === activeIndex"
+               [class.border-primary]="i === activeIndex"
+               [class.opacity-100]="i === activeIndex"
+               (click)="setSlide(i)"
+               style="cursor: pointer; height: 60px; width: 100%; object-fit: cover;">
+               
+          <div *ngIf="!list.coverUrl" 
+               class="rounded opacity-75 d-flex align-items-center justify-content-center text-white fw-bold"
+               [class.border]="i === activeIndex"
+               [class.border-primary]="i === activeIndex"
+               [class.opacity-100]="i === activeIndex"
+               (click)="setSlide(i)"
+               style="cursor: pointer; height: 60px; width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-size: 11px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; padding: 0 4px;">
+            {{ list.name }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SKELETON LOADER ДЛЯ СЛАЙДЕРА: ПОКАЗЫВАЕТСЯ ТОЛЬКО ВО ВРЕМЯ ЗАГРУЗКИ (isLoading) -->
+    <div class="container mb-5" *ngIf="isLoading">
+      <!-- Имитация главного баннера слайдера -->
+      <div class="placeholder-glow">
+        <div class="placeholder w-100 rounded" style="height: 400px; background-color: #e9ecef;"></div>
+      </div>
+      <!-- Имитация 6 маленьких миниатюр под ним -->
+      <div class="row g-2 mt-2 placeholder-glow">
+        <div class="col-2" *ngFor="let item of [1,2,3,4,5,6]">
+          <div class="placeholder w-100 rounded" style="height: 60px; background-color: #e9ecef;"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <h1 class="mb-4" style="font-size: 24px; font-weight: 700; color: #212529;">
+      Prima alegem ce va fi in playlist
+    </h1>
+    
+    <div style="max-width: 95%;">
+      <!-- Сообщения об ошибках / успехе -->
+      <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+      <!-- Индикатор загрузки таблицы -->
+      <div *ngIf="isLoading" class="d-flex justify-content-center my-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Таблица аудиозаписей -->
+      <div class="table-responsive" *ngIf="!isLoading && audios && audios.length > 0">
+        <table class="table table-hover align-middle" style="background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" style="width: 50px; padding-left: 15px;">
+                <input class="form-check-input" 
+                       type="checkbox" 
+                       [checked]="isAllSelected()" 
+                       (change)="toggleAll($event)">
+              </th>
+              <th scope="col" style="width: 80px; padding-left: 15px;">Avatar</th>
+              <th scope="col">Name</th>
+              <th scope="col" style="width: 150px; text-align: center;">
+                <button 
+                  type="button"
+                  class="btn btn-sm w-100 fw-bold shadow-sm" 
+                  [ngClass]="isAllSelected() ? 'btn-outline-danger' : 'btn-dark'"
+                  (click)="toggleAllWithButton()">
+                  {{ isAllSelected() ? 'Unselect All' : 'Select All' }}
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let audio of audios">
+              <td style="padding-left: 15px;">
+                <input class="form-check-input" 
+                       type="checkbox" 
+                       [checked]="audio.selected" 
+                       (change)="toggleSelect(audio)">
+              </td>
+              <td style="padding-left: 15px;">
+                <img *ngIf="audio.coverUrl && audio.coverUrl !== 'default-cover.jpg'" 
+                     [src]="api + audio.coverUrl" 
+                     alt="cover" 
+                     class="rounded" 
+                     style="width:40px; height:40px; object-fit:cover;">
+                <div *ngIf="!audio.coverUrl || audio.coverUrl === 'default-cover.jpg'" 
+                     class="bg-secondary text-white d-flex align-items-center justify-content-center rounded"
+                     style="width:40px; height:40px; font-size: 14px;">🎛️</div>
+              </td>
+              <td><span class="fw-bold text-dark">{{ audio.name }}</span></td>
+              <td style="text-align: center;">
+                <button 
+                  class="btn btn-sm px-3" 
+                  [ngClass]="audio.selected ? 'btn-danger' : 'btn-primary'"
+                  (click)="toggleSelect(audio)">
+                  {{ audio.selected ? 'Unselect' : 'Select' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+     
+<div class="justify-content-center my-4">
+        <app-pagination
+          [current]="currentPage"
+          [totalPage]="totalPage"
+          (goTo)="onGoTo($event)"
+          (next)="onNext()"
+          (previous)="onPrevious()"
+        ></app-pagination>
+
+    </div> 
+  </div>
+      <!-- Заглушка, если пусто -->
+      <div *ngIf="!isLoading && (!audios || audios.length === 0)" class="text-center my-5 text-muted">
+        <p style="font-size: 16px;">No audios available.</p>
+      </div>
+
+  </div>
+  
+</div>
