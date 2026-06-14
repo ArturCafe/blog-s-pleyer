@@ -153,7 +153,7 @@ export class Mp3Service {
   }
 
   endPlay(): void{
-   this.stop$.next(undefined); // или next(void 0);
+   this.stop$.next(undefined);
 
     this.stop$.subscribe();
   }

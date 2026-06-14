@@ -27,8 +27,7 @@ export class SideboardPostComponent  implements OnInit, OnChanges {
 
   ngOnInit(): void {
    
-    // Emiterea datelor la inițializare, dacă este necesar
-    // De obicei, pentru a trimite date când este necesar să fie actualizate
+    
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -51,11 +50,11 @@ export class SideboardPostComponent  implements OnInit, OnChanges {
 
   navigateToPost() {
     if (this.select.length === 1) {
-      // Dacă există un singur post selectat, navigăm la pagina detaliilor postului
+      
       const selectedPostId = this.select[0];
       this.router.navigate([`/admin/post-admin/${selectedPostId}`]);
     } else {
-      // Dacă sunt mai multe posturi selectate, afișăm un mesaj de eroare
+      
       alert('Te rugăm să selectezi un singur post!');
     }
   }

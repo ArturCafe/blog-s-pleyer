@@ -6,7 +6,7 @@ import authRoutes from  './routes/authRoute.js'
 import postRoutes from './routes/postsRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js'
 import 'dotenv/config';
-// В основном файле сервера (app.js / server.js)
+
 import fastifyStatic from '@fastify/static';
 import fs from "fs";
 import path from "path";
@@ -17,7 +17,8 @@ import  categoryAudioRoutes from './routes/categoryAudioRoutes.js'
 
 
 const fastify = Fastify({ logger: true });
-// Înregistrează-l înainte de rute
+
+
 await fastify.register(cors, { 
 allowedHeaders: [
     'Origin', 
@@ -25,10 +26,10 @@ allowedHeaders: [
     'Content-Type', 
     'Accept', 
     'Authorization', 
-    'Access-Control-Allow-Origin', // Разрешаем этот заголовок явно
+    'Access-Control-Allow-Origin', 
     'Access-Control-Allow-Headers'
   ],
-  origin: "http://localhost:4200", // Portul tău de Angular
+  origin: "http://localhost:4200", 
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 });
@@ -36,15 +37,15 @@ allowedHeaders: [
 fastify.register(fastifyCookie);
 
 fastify.register(fastifyJwt, {
-  secret: process.env.JWT_SECRET //|| 'cheie-temporara-local'
+  secret: process.env.JWT_SECRET 
 });
+
  connectDB()
 
 if (!fs.existsSync('./uploads')) {
     fs.mkdirSync('./uploads');
 }
 
-// Добавь это ПЕРЕД твоими роутами
 
 
 fastify.register(fastifyStatic, {
@@ -54,8 +55,6 @@ fastify.register(fastifyStatic, {
 });
 
 
-
-// 2. Обычный роут
 fastify.get('/', async (request, reply) => {
   return { status: 'Fastify is running simple!' };
 });
@@ -69,7 +68,7 @@ fastify.register(audioRoutes, { prefix: "/api/audios" });
 fastify.register(categoryAudioRoutes, { prefix: "/api/category-audios" });
 
 
-// 4. Запуск
+
 const start = async () => {
   try {
     await fastify.listen({ port: 8080 });

@@ -18,14 +18,14 @@ import { AuthuserService } from '../../../services/auth/authuser.service';
 
 
   user: any = "";
-//http://localhost:8080/uploads/avatar/
+
   apiImg = 'http://localhost:8080/uploads/avatar/'
    apiUrl = 'http://localhost:4200'
 
 
    
   constructor(
-//home/art/Desktop/FASTFAY/artCafe/src/assets
+
 
   public authService: AuthuserService
   ) {}

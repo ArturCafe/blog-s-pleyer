@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-// ИСПРАВЛЕНО: Добавлены ElementRef и ViewChild
 import { Component, HostListener, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,7 +19,7 @@ import { CategoryaudiService } from '../../services/categoryA/categoryaudi.servi
 })
 export class AudioComponent implements OnInit {
 
-  // ИСПРАВЛЕНО: Получаем доступ к инпуту из шаблона
+ 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   name = '';
@@ -131,15 +130,15 @@ export class AudioComponent implements OnInit {
         this.successShow = true;
         this.name = "";
         this.detectedFileName = "";
-        this.category = ""; // Сбрасываем выбранную категорию
-        this.audio = null; // Обнуляем переменную файлов в TS
+        this.category = ""; 
+        this.audio = null; 
 
-        // ИСПРАВЛЕНО: Начисто очищаем сам HTML-инпут на форме
+       
         if (this.fileInput && this.fileInput.nativeElement) {
           this.fileInput.nativeElement.value = '';
         }
 
-        // Обновляем список треков на странице, чтобы сразу увидеть новый
+        
         this.loadAudioes();
 
         setTimeout(() => {

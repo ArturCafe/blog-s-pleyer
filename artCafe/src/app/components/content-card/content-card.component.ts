@@ -54,15 +54,15 @@ export class ContentCardComponent implements OnInit, AfterViewInit {
     }
 
   }
- //this.loadCommentsForPost(post);
+
 
   ngOnChanges(changes: SimpleChanges) {
-  // Проверяем, что post пришел и он не пустой
+ 
   if (changes['post'] && changes['post'].currentValue) {
     const postData = changes['post'].currentValue;
     
     if (postData._id) {
-      // Сбрасываем loading перед вызовом, на случай если он застрял в true
+      
       this.loading = false; 
       this.loadNextPortion(postData, true);
     }
@@ -85,12 +85,12 @@ loadNextPortion(post: any, reset: boolean = false) {
 
   this.loading = true;
 
-  // Отправляем ID и сколько пропустить (this.comments.length)
+
   this.postService.getCommentsByPostId(this.id, this.comments.length).subscribe({
     next: (res) => {
       this.comments = [...this.comments, ...res.comments];
 
-      // Если сервак прислал меньше 5 — значит всё, финиш
+
       if (res.comments.length < 5) {
         this.hasMore = false;
       }
@@ -101,22 +101,17 @@ loadNextPortion(post: any, reset: boolean = false) {
 }
 
 remooveComment(comment: any) {
-  // 1. Сразу спрашиваем подтверждение (по желанию)
-  //if (!confirm('Удалить этот комментарий?')) return;
-
+ 
   this.loading = true;
 
-  // 2. Отправляем запрос на удаление по ID
-  // Важно: передаем comment._id
+  
   this.postService.deleteCommentById(comment._id).subscribe({
     next: (res) => {
       if (res.success) {
-        // 3. САМОЕ ВАЖНОЕ: Удаляем комментарий из локального списка
-        // Фильтруем массив, оставляя всё, кроме удаленного ID
+        
         this.comments = this.comments.filter(c => c._id !== comment._id);
         
-        // Если хочешь, чтобы пагинация не сбилась, можно уменьшить счетчик
-        // Но обычно при удалении одного элемента это не критично
+        
       }
       this.loading = false;
     },
@@ -139,14 +134,14 @@ remooveComment(comment: any) {
     this.postService.createCommentsPost(formData).subscribe({
       next: () => {
         this.commentarytext = '';
-        // После нового коммента обновляем список с первой порции
+      
         this.loadNextPortion(post, true);
       },
       error: (err) => console.error('Failed to submit comment:', err)
     });
   }
 
-  // Метод для открытия формы и начальной загрузки комментов
+  
   toggleForm(post: Post): void {
     post.isFormVisible = !post.isFormVisible;
     if (post.isFormVisible && post._id) {
@@ -195,18 +190,15 @@ remooveComment(comment: any) {
 
 
    showRemove(comment: any): boolean {
-  // Если юзер не залогинен — скрываем сразу
+ 
   if (!this.user || !this.user._id) return false;
 
-  // Получаем ID автора (проверяем и объект, и строку)
+ 
   const authorId = comment.userComment?._id || comment.userComment;
   const currentUserId = this.user._id;
 
 
-  // Логируем для проверки (потом удалишь)
-  // console.log('Current:', currentUserId, 'Author:', authorId);
-
-  // Возвращаем true только если ID совпали ИЛИ юзер — админ (role 1)
+ 
   return currentUserId === authorId ;
 }
 

@@ -121,7 +121,7 @@ deleteUser(userId: string): Observable<any> {
   const token = localStorage.getItem('token');
   const headers = { Authorization: `Bearer ${token}` };
   
-  // Отправляем DELETE запрос с ID в URL
+
   return this.http.delete(`${this.api}/auth/delete-user/${userId}`, { headers });
 }
  
@@ -137,7 +137,7 @@ deleteUser(userId: string): Observable<any> {
 
 saveToken(token: string) {
   localStorage.setItem('token', token);
-  // ОБЯЗАТЕЛЬНО: обновляем данные в потоке сразу после сохранения
+
   const user = this.decodeToken(token);
   this.userSubject.next(user); 
 }

@@ -14,7 +14,7 @@ import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; // Импортир�
 import multipart from '@fastify/multipart';
 
 
-// Но для начала перепишем саму структуру роутера
+
 export default async function authRoutes(fastify, options) {
 
   await fastify.register(multipart, {
@@ -25,8 +25,7 @@ export default async function authRoutes(fastify, options) {
   }
 });
 
-  // REGISTER || METHOD POST
-  // Fastify автоматически передает (request, reply) в контроллер
+
   fastify.post("/register", registerController);
 
   fastify.post("/login", loginController);
@@ -39,7 +38,7 @@ export default async function authRoutes(fastify, options) {
     { preHandler: [verifyJWT, verifyAdmin] }, 
      deleteUsersController
   )   
-  //update-profile
+
 fastify.put("/update-profile",
    { preHandler: [verifyJWT, verifyAdmin] }, 
      updateUserController

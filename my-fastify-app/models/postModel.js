@@ -54,5 +54,5 @@ const postSchema = new mongoose.Schema(
   { timestamps: true },
 );
 const Post = mongoose.model("Post", postSchema);
-export { Post as postModel }; // Экспортируем конкретное и
+export { Post as postModel }; 
 

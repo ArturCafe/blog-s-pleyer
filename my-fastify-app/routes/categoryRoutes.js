@@ -12,33 +12,31 @@ import {
  */
 import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; // Импортируй свои проверки
 
-// Но для начала перепишем саму структуру роутера
+
 export default async function categoryRoutes(fastify, options) {
   
  
 
-// { preHandler: [verifyJWT, verifyAdmin] }, 
 
-//routes
-// create category
+
+
 fastify.post(
   "/create-category",
  { preHandler: [verifyJWT, verifyAdmin] },
   createCategoryController
 );
 
-//update category
+
 fastify.put(
   "/update-category/:id",
 { preHandler: [verifyJWT, verifyAdmin] },
   updateCategoryController
 );
 
-//getALl category
+
 fastify.get("/get", categoryController);
 
 
-//delete category
 fastify.delete(
   "/delete-category/:id",
 { preHandler: [verifyJWT, verifyAdmin] },

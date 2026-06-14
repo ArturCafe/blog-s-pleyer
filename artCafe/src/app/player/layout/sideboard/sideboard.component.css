@@ -1,27 +1,152 @@
+/* ==========================================
+   📦 Родительский контейнер (Обязательно для правильного абсолютного/липкого позиционирования)
+   ========================================== */
+.app-layout {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+}
 
-  .custom-btn {
-    display: inline-block;
-    padding: 0.375rem 0.75rem;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #212529;
-    background-color: #f8f9fa;
-    border: 1px solid #ced4da;
-    border-radius: 0.375rem;
-    text-align: center;
+/* ==========================================
+   Базовые стили для меню (общие для всех экранов)
+   ========================================== */
+.sidenav {
+  flex-shrink: 0; 
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-y: auto !important; 
+  transition: width 0.3s ease, padding 0.3s ease, visibility 0.3s ease, top 0.3s ease, height 0.3s ease;
+}
+
+/* ==========================================
+   📱 МОБИЛЬНАЯ ВЕРСИЯ (экран меньше 768px)
+   ========================================== */
+@media (max-width: 767px) {
+  .sidenav {
+    position: fixed; /* На мобильных меню изолировано и перекрывает экран */
+    left: 0;
+    z-index: 1050; 
+    top: 0; /* На мобильных меню открывается от самого верха */
+    height: 100vh; /* На мобилках шторка меню занимает весь экран */
+    width: 0;
+    padding: 0;
+    background-color: #111; /* Темный фон для mobile */
+    overflow-x: hidden;
+    overflow-y: auto;
+    visibility: hidden;
+  }
+  
+  /* Когда меню открыто на весь экран */
+  .sidenav.open {
+    width: 100vw;
+    padding: 20px;
+    visibility: visible;
+  }
+  
+  /* Кнопка закрытия (крестик) на мобильных */
+  .closebtn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 40px;
     cursor: pointer;
-    user-select: none;
-    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-    margin-bottom: 0.5rem;
-    min-width: 200px;
+    line-height: 1;
+    display: block !important; /* Гарантируем видимость на мобильном */
+  }
+}
+
+/* ==========================================
+   💻 ВЕРСИЯ ДЛЯ ПК (экран 768px и больше)
+   ========================================== */
+@media (min-width: 768px) {
+  .sidenav {
+    /* 🎯 ИСПРАВЛЕНИЕ: Меняем fixed на absolute. 
+       Теперь сайдбар привязан к контенту, скроллится вверх и физически останавливается перед футером */
+    position: absolute; 
+    left: 0;
+    z-index: 10;
+    top: 65px; /* Отступ сверху под ваш Navbar/шапку */
+    width: 280px !important;
+    padding: 20px;
+    visibility: visible;
+    overflow-y: auto !important; 
+   
+      height: 100% !important; 
+
   }
   
-  .custom-btn:hover {
-    background-color: #e2e6ea;
+  /* 🎯 ДОБАВЛЕНО ДЛЯ ПК: Сдвигаем правый контент, чтобы он не залезал под абсолютный сайдбар */
+  .main-content {
+    margin-left: 280px; 
+    width: calc(100% - 280px);
+    box-sizing: border-box;
   }
   
-  .custom-btn:focus {
-    outline: none;
-    box-shadow: 0 0 0 0.2rem rgba(108,117,125,.25);
+  /* Прячем кнопку закрытия на ПК */
+  .closebtn {
+    display: none !important;
   }
-  
+}
+
+/* ==========================================
+   Стили для кнопок категорий
+   ========================================== */
+.custom-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #212529;
+background-color: #dce099;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 8px;
+  width: 100%;
+  max-width: 280px;
+  transition: background-color 0.2s ease;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.custom-btn:hover {
+  background-color: #e2e6ea;
+}
+
+.custom-btn.active-category {
+  background-color: #343a40;
+  color: white;
+  border-color: #343a40;
+}
+.btnmp3 {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #212529;
+background-color: #d9e6cd;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 8px;
+  width: 100%;
+  max-width: 280px;
+  transition: background-color 0.2s ease;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.btnmp3:hover {
+  background-color: #e2e6ea;
+}
+
+.btnmp3.active-category {
+  background-color: #343a40;
+  color: white;
+  border-color: #343a40;
+}

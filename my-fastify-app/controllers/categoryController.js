@@ -33,10 +33,10 @@ export const createCategoryController = async (req, reply) => {
   }
 
 
-//update category
+
 export const updateCategoryController = async (req, reply) => {
   try {
-    const { name } = req.body; // Берем только имя
+    const { name } = req.body; 
     const { id } = req.params;
 
     if (!name) {
@@ -45,7 +45,7 @@ export const updateCategoryController = async (req, reply) => {
 
     const category = await categoryModel.findByIdAndUpdate(
       id,
-      { name }, // Обновляем только поле name
+      { name }, 
       { new: true }
     );
 
@@ -68,11 +68,11 @@ export const updateCategoryController = async (req, reply) => {
 };
 
 
-export const categoryController = async (req, reply) => { // Используем reply
+export const categoryController = async (req, reply) => { 
   try {
     const category = await categoryModel.find({});
     
-    // В Fastify используем .code(), а не .status()
+
     return reply.code(200).send({
       success: true,
       message: "All Categories List",
@@ -89,7 +89,7 @@ export const categoryController = async (req, reply) => { // Используе�
 };
 
 
-//delete category
+
 export const deleteCategoryController = async (req, reply) => {
   try {
     const { id } = req.params;
@@ -110,7 +110,7 @@ export const deleteCategoryController = async (req, reply) => {
 
 
 
-// single category
+
 export const singleCategoryController = async (req, res) => {
   try {
     const category = await categoryModel.findOne({ slug: req.params.slug });

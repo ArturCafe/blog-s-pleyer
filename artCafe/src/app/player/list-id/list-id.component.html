@@ -1,32 +1,30 @@
 <div class="container-fluid">
-  <div class="row flex-nowrap"> <!-- Добавлен flex-nowrap, чтобы сайдбар и контент не ломались -->
+  <div class="row flex-nowrap"> 
     
-    <!-- Сайдбар -->
+ 
     <div class="sidebar" [ngClass]="{ 'd-none': !isSidebarVisible && isSmallScreen }" style="width: 260px; flex-shrink: 0;">
       <app-sideboard></app-sideboard>
     </div>
 
-    <!-- Основной контент (Плеер) -->
+ 
     <div class="col p-0 flex-grow-1">
-      
-      <!-- Мобильная кнопка меню -->
+ 
       <div class="d-md-none p-2">
         <button class="btn btn-link text-dark" (click)="toggleSidebar()" aria-label="Toggle sidebar">
           <i class="fa fa-bars fa-2x"></i>
         </button>
       </div>
 
-      <!-- Контейнер плеера (mx-auto выравнивает его строго по центру доступной области) -->
-        <!-- Убран mt-5, вместо него задан точный отступ сверху через style -->
+  
 <div class="container mb-4 mx-auto" style="max-width: 600px; margin-top: 78px;">
 
   
-        <!-- Шапка -->
+     
         <div class="bg-primary text-white p-3 rounded-top shadow-sm text-center">
           <h1 class="h5 mb-0 fw-bold">Personal Radio</h1>
         </div>
 
-        <!-- Плейлист -->
+
         <div class="bg-body-tertiary border-start border-end p-3" style="min-height: 250px; max-height: 350px; overflow-y: auto;">
           <h3 class="h6 text-uppercase text-secondary fw-semibold mb-3 border-bottom pb-2">Playlist</h3>
          
@@ -51,7 +49,7 @@
           </div>
         </div>
 
-        <!-- Панель управления -->
+    
         <div class="bg-primary text-white p-3 rounded-bottom shadow-sm">
           <div class="d-flex align-items-center justify-content-between mb-2 small opacity-75">
             <span>{{ state?.readableCurrentTime || '0:00' }}</span>

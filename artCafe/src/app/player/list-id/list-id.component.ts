@@ -11,7 +11,7 @@ import { SideboardComponent } from './sideboard/sideboard.component';
 
 @Component({
   selector: 'app-list-id',
-  standalone: true, // Гарантируем корректность сборки в Angular 17+
+  standalone: true, 
   imports: [NgClass, SideboardComponent, CommonModule, FormsModule],
   templateUrl: './list-id.component.html',
   styleUrl: './list-id.component.css'
@@ -25,16 +25,16 @@ export class ListIdComponent implements OnInit {
 
   user: any = "";
   playlistId: string | null = null;
-  audioList: any = null; // Сюда запишется имя и метаданные плейлиста
+  audioList: any = null; 
   
-  // Параметры аудиоплеера
+
   title = 'music-player';
   private readonly serverUrl = environment.urlA;
   state: any;
   currentFile = {
     index: 0
   };
-  files: any[] = []; // Сюда запишутся сами треки из плейлиста
+  files: any[] = []; 
   index = 0;
 
   constructor(
@@ -46,12 +46,12 @@ export class ListIdComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // 1. Получаем ID из параметров роута
+   
     this.playlistId = this.route.snapshot.paramMap.get('id');
     
 
   
-    // Получение текущего пользователя
+  
     this.user = this.authService.getUser();
     if (!this.user) {
       console.log('No user found or token expired');
@@ -59,7 +59,7 @@ export class ListIdComponent implements OnInit {
 
     this.checkScreenSize();
 
-    // 2. Запускаем инициализацию плеера на основе полученного ID
+
     if (this.playlistId) {
       this.initAudioPlayer(this.playlistId);
     } else {
@@ -68,7 +68,7 @@ export class ListIdComponent implements OnInit {
     }
   }
 
-  // --- ЛОГИКА ИНТЕРФЕЙСА ---
+
 
   toggleSidebar(): void {
     this.isSidebarVisible = !this.isSidebarVisible;
@@ -92,19 +92,19 @@ export class ListIdComponent implements OnInit {
     }
   }
 
-  // --- ЛОГИКА ПЛЕЕРА ---
+  
 
-  // ИСПРАВЛЕНО: Теперь метод принимает playlistId вместо лимитов пагинации
+
   private initAudioPlayer(id: string): void {
     this.loading = true;
 
-    // ИСПРАВЛЕНО: Передаем ID плейлиста в ваш сервис
+
     this.apiService.getListId(id).subscribe({
       next: (res: any) => {
-        // Сохраняем общие данные плейлиста (имя, автор и т.д.)
+
         this.audioList = res?.audioList;
         
-        // ИСПРАВЛЕНО: Извлекаем массив треков из вложенного поля list
+
         this.files = res?.audioList?.list || [];
         console.log('Загруженные треки текущего плейлиста:', this.files);
         
@@ -119,12 +119,11 @@ export class ListIdComponent implements OnInit {
       }
     });
 
-    // Отслеживание физического состояния звука из Mp3Service
     this.mp3Service.getState().subscribe(data => {
       this.state = data;
     });
 
-    // Отслеживание изменения индексов через встроенный Subject в AudioService
+
     this.apiService.getPlayerIndex().subscribe(index => {
       this.index = index;
       this.currentFile.index = index;

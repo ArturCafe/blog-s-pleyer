@@ -1,6 +1,4 @@
 
-
-
 import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, Observable, BehaviorSubject, Subject, throwError } from 'rxjs';
@@ -15,7 +13,7 @@ export class AudioService {
  
   private apiUrl = environment.urlBackend;
 
-  // ИСПРАВЛЕНО: Объявляем переменные для хранения состояния плеера и индексов
+  
   private song = {
     url: '',
     author: '',
@@ -26,14 +24,14 @@ export class AudioService {
 
   constructor(private http: HttpClient) { }
 
-  // --- МЕТОДЫ РАБОТЫ С БЭКЕНДОМ (HTTP) ---
+
 getListId(id: string) {
   return this.http.get(`${this.apiUrl}/audios/get-audiolist/${id}`);
 }
 
 
 deleteList(id: string) {
-  // Передаем body внутри объекта опций
+
   return this.http.delete(`${this.apiUrl}/audios/delete-audiolist`, {
     body: { id }
   });
@@ -44,20 +42,20 @@ deleteList(id: string) {
     return this.http.post<any>(`${this.apiUrl}/audios/create-audiolist`, formData);
   }
 
-//get-audiolist
+
 getList() {
   return this.http.get(`${this.apiUrl}/audios/get-audiolist`)
    
 }
 
  mp3List(selectedAudioIds: string[], listId: string) {
-  // Объединяем все данные в один объект тела запроса
+ 
   const body = {
     selectedAudioIds,
     listId
   };
 
-  // Отправляем один объект на бэкенд
+ 
   return this.http.put(`${this.apiUrl}/audios/mp3-list`, body);
 }
 
@@ -78,16 +76,18 @@ getList() {
     return this.http.post<any>(`${this.apiUrl}/audios/create`, formData);
   }
 
-  // Получить треки БЕЗ пагинации
-  getHttpAudios(): Observable<Audios[]> { // ИСПРАВЛЕНО: Переименовано из get(), чтобы убрать конфликт имен
+
+  getHttpAudios(): Observable<Audios[]> { 
     return this.http.get<{ audios: Audios[] }>(`${this.apiUrl}/audios/get-audios`)
       .pipe(map(response => response.audios));
   }
 
-  // Получить треки С пагинацией и фильтрами
-  getAll(page: number, limit: number, category?: string, name?: string): Observable<any> {
+  
+  
+  getAll(offset: number,  limit: number, category?: string, name?: string): Observable<any> {
     const queryParams: { [key: string]: string } = {
-      currentPage: page.toString(),
+  
+      currentPage: (Math.floor(offset / limit) + 1).toString(),
       limit: limit.toString()
     };
 
@@ -119,7 +119,7 @@ update(id: string, formData: FormData): Observable<any> {
     return this.http.put(`${this.apiUrl}/audio/like/${postId}`, { userId });
   }
 
-  // --- МЕТОДЫ УПРАВЛЕНИЯ ПЛЕЕРОМ (Внутреннее состояние RxJS) ---
+  
 
   add(data: any, index: number): void {
     this.playerTrackData$.next(data);
@@ -130,15 +130,16 @@ update(id: string, formData: FormData): Observable<any> {
     this.playerTrackIndex$.next(index);
   }
 
-  getPlayerData(): BehaviorSubject<any> { // ИСПРАВЛЕНО: Устранен конфликт имени get()
+
+  getPlayerData(): BehaviorSubject<any> { 
     return this.playerTrackData$;
   }
 
-  getPlayerIndex(): Subject<number> { // ИСПРАВЛЕНО: Переименовано для ясности
+  getPlayerIndex(): Subject<number> { 
     return this.playerTrackIndex$;
   }
 
-  // Обработка ошибок API
+
   handleError(error: HttpErrorResponse): Observable<never> {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);

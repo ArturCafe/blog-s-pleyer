@@ -1,125 +1,134 @@
-/* ======================================================== */
-/* 1. БАЗОВЫЕ СТИЛИ ДЛЯ КОМПЬЮТЕРОВ И ПЛАНШЕТОВ (от 768px)  */
-/* ======================================================== */
+/* ==========================================
+   📦 Главный контейнер-обертка (Родитель)
+   ========================================== */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 65px); /* Автоматический рост вниз до футера */
+  width: 100vw;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+  align-items: stretch; /* Сайдбар и контент имеют одинаковую высоту на ПК */
+}
+
+/* ==========================================
+   💻 Стили для ПК (Экран от 768px и больше)
+   ========================================== */
 @media (min-width: 768px) {
-  .sidebar {
-    display: block !important;
-    width: 260px !important;
-    height: 100vh;
-    position: sticky;
-    top: 0;
-    background-color: #ffffff; 
-    border-right: 1px solid #dee2e6;
-    overflow-y: auto;
-    z-index: 100;
-  }
-
-  .contact {
-    padding-top: 63px;
-    padding-left: 8%;
-    padding-right: 8%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    height: 100vh;
-    width: 100%;
+   /* Правая рабочая зона с контентом */
+  .main-content {
+    flex-grow: 1;
+    padding: 40px 100px;
     box-sizing: border-box;
-  }
-}
-
-/* Блок контента внутри (ограничение ширины) */
-.contactus {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-h1 {
-  font-size: 24px;
-}
-
-.text-justify {
-  text-align: justify;
-}
-
-/* ======================================================== */
-/* 2. АДАПТИВНЫЕ СТИЛИ ДЛЯ МОБИЛЬНЫХ ЭКРАНОВ (до 767px)    */
-/* ======================================================== */
-@media (max-width: 767px) {
-  .container-fluid > .row.flex-nowrap {
-    flex-direction: column !important;
-    display: flex !important;
-  }
-
-  /* Сайдбар скрывается за экраном и плавно выезжает по свайпу пальца */
-  .sidebar {
-    width: 260px !important; /* Фиксированная ширина шторки */
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    height: 100vh !important;
-    z-index: 1050; /* Поверх подложки и кнопок */
-    background-color: #f8f9fa;
-    border-right: 1px solid #dee2e6;
-    border-bottom: none;
+    height: auto;
     
-    /* Изначально полностью прячем меню за левый край экрана */
-    transform: translateX(-100%);
-    transition: transform 0.3s ease-in-out; 
+    /* Activează Flexbox pentru a ordona elementele pe verticală */
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Когда вешаем класс .active (при свайпе), возвращаем сайдбар на экран */
-  .sidebar.active {
-    transform: translateX(0);
+  /* Карточка плеера/постов на ПК */
+  .sticky-content-card {
+    display: block;
+    position: relative; 
+    margin-bottom: 50px; /* 🔥 Жесткий и стабильный отступ в 50px снизу */
+    width: 100%;
+  }
+  
+ 
+
+  /* Сайдбар на ПК */
+  .desktop-sidebar {
+    width: 280px; 
+    flex-shrink: 0; 
+    background-color: #c6d1dd;
+    border-right: 1px solid #dee2e6; 
+    padding: 20px;
+    box-sizing: border-box;
+    height: auto; 
   }
 
-  /* ДОБАВЛЕНО: Полупрозрачная подложка для закрытия меню тапом по экрану */
-  .sidebar-backdrop {
+  /* 🎯 ГАРАНТИЯ ЧИСТОТЫ: Полностью прячем мобильные шторки на ПК-экране */
+  .sidenav-mobile,
+  .mobile-sidebar-content {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   📱 Адаптивность (Маленький экран / Мобильные)
+   ========================================== */
+@media (max-width: 767px) {
+  
+  /* Перестраиваем flex-ряд в вертикальный стек */
+  .app-layout {
+    display: block !important;
+    width: 100vw !important;
+    overflow-x: hidden;
+  }
+  
+  /* Полностью скрываем десктопную панель на мобилке */
+  .desktop-sidebar {
+    display: none !important;
+  }
+
+  /* Контент на мобильном телефоне занимает всю ширину */
+  .main-content {
+    padding: 20px 15px !important;
+    width: 100% !important;
+    text-align: center;
+  }
+
+    .sticky-content-card {
+    /* ... restul proprietăților mobile ... */
+    margin: 15px auto 50px auto !important; /* Adaugă 50px în partea de jos și pe mobil */
+  }
+
+
+  /* Пагинация на мобильных устройствах */
+  app-pagination {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* 🎯 Стили выезжающей мобильной шторки */
+  .sidenav-mobile {
+    display: flex !important;
+    flex-direction: column;
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.4); /* Затемнение */
-    backdrop-filter: blur(2px); /* Легкое размытие заднего фона */
-    z-index: 1040; /* Под сайдбаром */
-    animation: fadeIn 0.2s ease-out forwards;
+    background-color: #111; 
+    z-index: 1050; 
+    width: 0; 
+    overflow-x: hidden;
+    overflow-y: auto;
+    visibility: hidden;
+    transition: width 0.3s ease, padding 0.3s ease, visibility 0.3s ease;
+  }
+  
+  /* Класс, добавляемый через [ngClass] при нажатии на кнопку в навбаре */
+  .sidenav-mobile.open {
+    width: 100vw; 
+    padding: 20px;
+    visibility: visible;
+  }
+  
+  /* Крестик для закрытия меню */
+  .closebtn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    display: block !important;
   }
 
-  .contact {
-    padding-top: 20px;
-    padding-left: 15px;
-    padding-right: 15px;
-    height: auto;
+  .mobile-sidebar-content {
+    display: block !important;
+    margin-top: 50px; 
+    width: 100%;
   }
-
-  .container[style*="max-width: 600px"] {
-    padding-left: 15px !important;
-    padding-right: 15px !important;
-    margin-top: 30px !important;
-  }
-}
-
-/* Анимация плавного появления подложки */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* ======================================================== */
-/* 3. КОРРЕКЦИЯ ИКОНОК И ТЕКСТА ВНУТРИ ПЛЕЕРА               */
-/* ======================================================== */
-.btn-light, .ms-3 {
-  font-size: 0 !important;
-}
-.btn-light .fas, .ms-3 .fas {
-  font-size: 16px !important; 
-  display: inline-block;
-}
-.btn-light.rounded-circle {
-  font-size: 0 !important; 
-}
-.white-thumb::-webkit-slider-thumb {
-  background: #ffffff !important;
-}
-.white-thumb::-moz-range-thumb {
-  background: #ffffff !important;
 }

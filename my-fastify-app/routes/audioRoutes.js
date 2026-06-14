@@ -21,13 +21,12 @@ getAudiosListIdController,
 createmp3ListController,
 deleteAudioListController,
 
-
 } from "../controllers/audioController.js";
 
 
-import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; // Импортируй свои проверки
+import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; 
 import multipart from '@fastify/multipart';
-//import { likePostControllerSchema, createPostControllerSchema } from "../schemas/postSchema.js";
+
 
 
 export default async function audioRoutes(fastify, options) {
@@ -41,7 +40,7 @@ await fastify.register(multipart, {
 });
 
 
-
+//audio
 fastify.post(
   "/create", 
   { preHandler: [verifyJWT],
@@ -51,10 +50,9 @@ fastify.post(
 )
 
 fastify.delete("/delete-audio",
-  {preHandler: [verifyJWT, verifyAdmin] },
+  {preHandler: [verifyJWT] },
   deleteAudioController)
-//
-fastify.get("/get/:id", getCategoryController);
+
 
 
 fastify.get("/get-audio/:id",  getAudioIdController);
@@ -64,16 +62,12 @@ fastify.put("/update-audio/:id", updateAudioController);
 
 fastify.get("/get",  getAudiosController);
 
-////////////
 
-//lists
-
-//mp3
 fastify.post(
   "/create-audiolist", 
-//  { preHandler: [verifyJWT, verifyAdmin],
+  { preHandler: [verifyJWT],
     
- //  }, 
+   }, 
   createAudioListController
 )
 
@@ -88,25 +82,12 @@ fastify.put("/mp3-list",  createmp3ListController);
 fastify.get("/get-audiolist/:id",  getAudiosListIdController);
 
 
+fastify.get("/get/:id", getCategoryController);
 
-fastify.put("/create-comment",
-  { preHandler: [verifyJWT] }, 
-  createCommentaryController
-);
 
-fastify.put(
-  "/like-post/:postId",
-    { preHandler: [verifyJWT],
-   
-     }, 
-  likeAudioController
-);
 
-fastify.delete("/delete-comments/:id", 
-    { preHandler: [verifyJWT],},
-  deleteCommentaryController);
 
-fastify.get("/comments/:id", getCommentaryController);
+
 
 
 

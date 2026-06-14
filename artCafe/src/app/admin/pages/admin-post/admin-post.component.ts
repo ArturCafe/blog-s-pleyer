@@ -46,7 +46,7 @@ if (this.postId) {
 
    
 getPost(id: string) {
-  // 3. Используем 'id', который пришел в скобках выше
+
   this.postService.getPostById(id).subscribe({
     next: (res: any) => {
       this.post = res.post;
@@ -67,21 +67,21 @@ getPost(id: string) {
 
 
   handleUpdatePost() {
-  //  const postId = this.route.snapshot.paramMap.get('id');
+
     if (!this.postId) return;
     const formData = new FormData();
 
     if (this.modalType === 'name') formData.append('name', this.tempValue);
     if (this.modalType === 'description') formData.append('description', this.tempValue);
-   // Обновление медиа (фото ИЛИ видео)
+
   if (this.modalType === 'media' && this.selectedFile) {
     const fileType = this.selectedFile.type;
 
     if (fileType.startsWith('image/')) {
-      // Если это картинка, шлем в поле 'photo'
+  
       formData.append('photo', this.selectedFile);
     } else if (fileType.startsWith('video/')) {
-      // Если это видео, шлем в поле 'video'
+    
       formData.append('video', this.selectedFile);
     }
   }

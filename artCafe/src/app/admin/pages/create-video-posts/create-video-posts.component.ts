@@ -32,22 +32,22 @@ export class CreateVideoPostsComponent implements OnInit {
     private authService: AuthuserService,
     private postService: PostService,
     private categoryService: CategoryService,
-    private toastr: ToastrService,  // Inject ToastrService
+    private toastr: ToastrService,  
     private router: Router,
   ) {}
 
   ngOnInit(): void {
-    // Detectează dacă ecranul este mic
+  
     this.isMobile = window.innerWidth < 768;
 
     window.addEventListener('resize', () => {
       this.isMobile = window.innerWidth < 768;
     });
 
-    // Încărcarea categoriilor
+
     this.loadCategories();
 
-          // Setează utilizatorul din localStorage
+        
     const userPayload = this.authService.getUser();
    
         if (userPayload) {
@@ -70,11 +70,11 @@ export class CreateVideoPostsComponent implements OnInit {
     console.log('Utilizatorul salvat:', user);
 
     if (user && Object.keys(user).length > 0) {
-      this.user = user;  // Setăm utilizatorul
-      console.log('Role:', this.user.role);  // Logăm rolul utilizatorului
+      this.user = user;  
+      console.log('Role:', this.user.role);  
     } else {
       console.log('No user found or token expired');
-      this.router.navigate(['/login']);  // Redirecționăm spre login dacă utilizatorul nu este găsit
+      this.router.navigate(['/login']);  
     }
   }
 
@@ -99,9 +99,9 @@ export class CreateVideoPostsComponent implements OnInit {
     this.loading = true;
     const formData = new FormData();
   
-    // Verifică dacă video nu este null și conține fișiere
+    
     if (this.video && this.video.length > 0) {
-      // Convertim FileList într-un array de fișiere
+   
       Array.from(this.video).forEach((file) => {
         formData.append('video', file);
       });
@@ -110,7 +110,7 @@ export class CreateVideoPostsComponent implements OnInit {
     formData.append('name', this.name);
     formData.append('description', this.description);
     formData.append('category', this.category);
-    formData.append('postedBy', this.user._id);  // Access userId directly
+    formData.append('postedBy', this.user._id);  
   
  
   

@@ -29,28 +29,14 @@ export class AdminLayoutComponent implements OnInit {
    
   ) {}
   private api = environment.urlBackend;
+
   ngOnInit() {
     this.user = this.authService.getUser();
     
-    
-     // if (this.user) {
-     
-  //  } else {
-   //  console.log('No user found or token expired');
-   // }
   }
+  
+  handleLogout() {
  
-/*
-  handleLogout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    this.router.navigate(['/login']);
-  }
-    */
-//private api = environment.urlBackend;
-  handleLogout() {
-  // 1. Отправляем запрос на бэкенд для очистки сессии на сервере.
-  // Параметр { withCredentials: true } ОБЯЗАТЕЛЕН, чтобы Angular прикрепил куку с Refresh-токеном.
   this.http.post(`${this.api}/auth/logout`, {}, { withCredentials: true }).subscribe({
     next: () => {
       this.clearLocalStorageAndRedirect();
@@ -63,7 +49,7 @@ export class AdminLayoutComponent implements OnInit {
   });
 }
 
-// Выносим очистку хранилища и редирект в отдельный вспомогательный метод
+
 private clearLocalStorageAndRedirect() {
   localStorage.removeItem('token');
   localStorage.removeItem('user');

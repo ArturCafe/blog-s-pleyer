@@ -1,28 +1,28 @@
 <div style="display: flex; height: 100vh; width: 100vw; overflow: hidden; background-color: #f8f9fa;">
   
-  <!-- ЛЕВЫЙ САЙДБАР -->
+
   <div style="width: 280px; flex-shrink: 0; height: 100%; background: #ffffff; border-right: 1px solid #dee2e6; padding: 20px; overflow-y: auto;">
     <app-sideboardedit></app-sideboardedit>
   </div>
 
-  <!-- ПРАВЫЙ КОНТЕНТ -->
+
   <div style="flex-grow: 1; height: 100%; padding: 100px; overflow-y: auto;">
     
     <h1 class="mb-4">Audios</h1>
     
     <div style="max-width: 95%;">
-      <!-- Сообщения об ошибках / успехе -->
+      
       <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
       <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
 
-      <!-- Индикатор загрузки -->
+     
       <div *ngIf="isLoading" class="d-flex justify-content-center my-4">
         <div class="spinner-border text-primary" role="status">
           <span class="visually-hidden">Loading...</span>
         </div>
       </div>
 
-      <!-- Таблица аудиозаписей -->
+
       <div class="table-responsive" *ngIf="!isLoading && audios?.length > 0">
         <table class="table table-hover align-middle" style="background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
           <thead class="table-light">
@@ -57,7 +57,7 @@
         </table>
       </div>
 
-      <!-- Заглушка, если пусто -->
+     
       <div *ngIf="!isLoading && audios?.length === 0" class="text-center my-5 text-muted">
         <p style="font-size: 16px;">No audios available.</p>
       </div>
@@ -68,7 +68,7 @@
   
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО ОБНОВЛЕНИЯ (ИСПРАВЛЕНО И ОЧИЩЕНО) -->
+
 <ng-template [ngIf]="visible">
   <div class="modal show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
     <div class="modal-dialog modal-dialog-centered">
@@ -80,7 +80,7 @@
         </div>
 
         <div class="modal-body p-0">
-          <!-- Выбор категории -->
+       
           <div class="mb-3">
             <label class="form-label text-muted small">Category</label>
             <select *ngIf="categories.length > 0; else loadingCats" class="form-select" [(ngModel)]="category">
@@ -92,20 +92,19 @@
             </ng-template>
           </div>
 
-          <!-- Загрузка файлов -->
+         
           <div class="mb-3">
             <label class="form-label text-muted small">Replace Audio File (.mp3)</label>
             <input type="file" class="form-control" (change)="onFileChange($event)" accept=".mp3" />
             <small class="text-muted" *ngIf="detectedFileName">Auto-name detected: {{ detectedFileName }}</small>
           </div>
 
-          <!-- Поля текста -->
+        
           <div class="mb-3">
             <label class="form-label text-muted small">Audio Display Name</label>
             <input type="text" class="form-control" [(ngModel)]="name" placeholder="Leave empty to use file name" />
           </div>
 
-          <!-- Кнопки действий -->
           <div class="d-flex justify-content-end gap-2 mt-4">
             <button type="button" class="btn btn-light" (click)="closeModal()">Cancel</button>
             <button type="button" class="btn btn-primary px-4" (click)="handleUpdate()" [disabled]="loading">

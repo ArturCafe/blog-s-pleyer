@@ -1,6 +1,6 @@
 <div class="container-fluid">
   <div class="row">
-    <!-- Mobile Sidebar Toggle Button -->
+
     <div class="d-md-none p-2">
       <button class="btn btn-link" (click)="toggleSidebar()" aria-label="Toggle sidebar">
         <i class="fa fa-bars fa-2x"></i>
@@ -17,7 +17,7 @@
       <app-admin-sideboard></app-admin-sideboard>
     </div>
 
-    <!-- Main Contact -->
+    
     <div
     class = "contact"
       [style.marginLeft.px]="!isSmallScreen || isSidebarVisible ? 260 : 0"

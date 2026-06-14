@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Category } from '../../../models/category';
 import { AdminSideboardComponent } from '../../components/layout/admin-sideboard/admin-sideboard.component';
-// ... остальные импорты
+
 
 @Component({
   selector: 'app-create-post',
@@ -37,7 +37,7 @@ export class CreatePostComponent implements OnInit {
     private router: Router
   ) {}
 
-  // Автоматическое отслеживание размера экрана
+
   @HostListener('window:resize', ['$event'])
   onResize() {
     this.isMobile = window.innerWidth < 768;
@@ -71,7 +71,7 @@ export class CreatePostComponent implements OnInit {
   }
 
   createPost(): void {
-    // Базовая валидация
+    
     if (!this.name || !this.category || !this.photo) {
       this.toastr.warning('Please fill all required fields and select a file.');
       return;
@@ -85,7 +85,7 @@ export class CreatePostComponent implements OnInit {
     this.loading = true;
     const formData = new FormData();
 
-    // Добавляем файлы
+
     Array.from(this.photo).forEach((file) => {
       formData.append('photo', file);
     });

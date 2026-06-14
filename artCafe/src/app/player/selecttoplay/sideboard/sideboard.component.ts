@@ -60,9 +60,9 @@ import { AudioService } from '../../../services/audio/auduioservice/audio.servic
   }
 
 
-  // 2. Метод, который вызывается при клике в HTML
+ 
   selectCategory(category: any): void {
-    // Отправляем объект выбранной категории в родительский компонент
+ 
     this.categorySelected.emit(category);
   }
 

@@ -10,38 +10,37 @@ import {
  * @param {FastifyInstance} fastify encapsulated fastify instance
  * @param {Object} options plugin options, refer to https://fastify.dev/docs/latest/Reference/Plugins/#plugin-options
  */
-import { verifyJWT, verifyAdmin } from '../helpers/jwt.js'; // Импортируй свои проверки
+import { verifyJWT} from '../helpers/jwt.js'; // Импортируй свои проверки
 
-// Но для начала перепишем саму структуру роутера
+
 export default async function categoryAudioRoutes(fastify, options) {
   
  
 
-// { preHandler: [verifyJWT, verifyAdmin] }, 
 
-//routes
-// create category
+
+
 fastify.post(
   "/create-category",
- { preHandler: [verifyJWT, verifyAdmin] },
+ { preHandler: [verifyJWT] },
   createACategoryController
 );
 
-//update category
+
 fastify.put(
   "/update-category/:id",
-{ preHandler: [verifyJWT, verifyAdmin] },
+{ preHandler: [verifyJWT] },
   updateACategoryController
 );
 
-//getALl category
+
 fastify.get("/get", categoryAController);
 
 
-//delete category
+
 fastify.delete(
   "/delete-category/:id",
-{ preHandler: [verifyJWT, verifyAdmin] },
+{ preHandler: [verifyJWT] },
   deleteACategoryController
 );
 

@@ -17,11 +17,11 @@
       <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
         <a routerLink="/" class="navbar-brand">Home .a</a>
 
-        <!-- Search input, dacă vrei să-l adaugi -->
+    
         <!-- <app-search-input></app-search-input> -->
              <span class="navbar-brand" *ngIf="user">{{ user.name}}</span>
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <!-- Dacă utilizatorul NU e autentificat -->
+   
           <ng-container >
             <li>
               <a (click)="handleLogout()" class="dropdown-item 

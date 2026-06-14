@@ -1,30 +1,28 @@
 
 <div style="display: flex; height: 100vh; width: 100vw; overflow: hidden; background-color: #f8f9fa;">
-  
-  <!-- ЛЕВЫЙ САЙДБАР -->
+
   <div style="width: 280px; flex-shrink: 0; height: 100%; background: #ffffff; border-right: 1px solid #dee2e6; padding: 20px; overflow-y: auto;">
-    <!-- Передаем массив выбранных ID в сайдбар, если это необходимо -->
+   
     <app-sideboard [selectedAudioIds]="selectedAudioIds"></app-sideboard>
   </div>
 
-  <!-- ПРАВЫЙ КОНТЕНТ -->
+
   <div style="flex-grow: 1; height: 100%; padding: 100px; overflow-y: auto;">
     
     <h1 class="mb-4">Audio Lists</h1>
     
     <div style="max-width: 95%;">
-      <!-- Сообщения об ошибках / успехе -->
+
       <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
       <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
 
-      <!-- Индикатор загрузки -->
       <div *ngIf="isLoading" class="d-flex justify-content-center my-4">
         <div class="spinner-border text-primary" role="status">
           <span class="visually-hidden">Loading...</span>
         </div>
       </div>
 
-      <!-- Таблица аудиозаписей (ИСПРАВЛЕНО: привязано к массиву lists) -->
+      
       <div class="table-responsive" *ngIf="!isLoading && lists?.length > 0">
         <table class="table table-hover align-middle" style="background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
           <thead class="table-light">
@@ -51,7 +49,7 @@
               <td><span class="fw-bold text-dark">{{ list.name }}</span></td>
               
               <td style="text-align: center;">
-                <!-- ИСПРАВЛЕНО: Динамический routerLink с передачей ID списка -->
+                
                 <button 
                   class="btn btn-sm btn-primary px-3" 
                   [routerLink]="['/list', list._id]"
@@ -65,7 +63,7 @@
         </table>
       </div>
 
-      <!-- Заглушка, если пусто (ИСПРАВЛЕНО: привязано к массиву lists) -->
+
       <div *ngIf="!isLoading && lists?.length === 0" class="text-center my-5 text-muted">
         <p style="font-size: 16px;">No audio lists available.</p>
       </div>

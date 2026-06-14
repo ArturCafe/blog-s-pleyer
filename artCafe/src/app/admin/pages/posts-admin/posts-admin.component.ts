@@ -17,12 +17,7 @@ export class PostsAdminComponent implements OnInit {
 toggleSidebar() {
 throw new Error('Method not implemented.');
 }
-onPageChange($event: number) {
-throw new Error('Method not implemented.');
-}
-onPage(_t36: any) {
-throw new Error('Method not implemented.');
-}
+
 currentPage!: number;
 totalPosts!: number;
 limit: number = 9;

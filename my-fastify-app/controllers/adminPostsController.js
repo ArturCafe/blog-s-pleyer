@@ -22,7 +22,7 @@ const saveFile = async (file, uploadDir) => {
     await fs.writeFile(targetPath, buffer);
   }
 
-  // Возвращаем ТОЛЬКО имя файла, без всяких "uploads/"
+
   return fileName; 
 };
 
@@ -30,8 +30,7 @@ const saveFile = async (file, uploadDir) => {
 export const createPhotoController = async (req, reply) => {
   
   try {
-    // если используешь обычный JSON
-    // Если используешь multipart (как в твоем примере с .value):
+    
     const nameVal = req.body.name?.value;
     const postedByVal = req.body.postedBy?.value;
 
@@ -45,12 +44,12 @@ try {
     const photoData = req.body.photo;
     let photoPaths = [];
 
-    // Обработка одного или нескольких файлов
+    
     if (photoData) {
       const files = Array.isArray(photoData) ? photoData : [photoData];
       for (const file of files) {
         const fileName = await saveFile(file, uploadDir); 
-        // Самое главное изменение здесь:
+       
         photoPaths.push(`${fileName}`); 
       }
     }
@@ -60,7 +59,7 @@ try {
       postedBy: postedByVal,
       description: req.body.description?.value,
       category: req.body.category?.value,
-      photo: photoPaths, // Сюда уйдет ['uploads/photo/123.jpg', ...]
+      photo: photoPaths, 
     });
 
     return reply.send({ message: "Media created successfully", createdMedia });
@@ -73,18 +72,18 @@ try {
 
 export const createVideoController = async (req, reply) => {
   try {
-    // 1. Извлекаем текстовые поля
+    
     const name = req.body.name?.value;
     const postedBy = req.body.postedBy?.value;
     const description = req.body.description?.value;
     const category = req.body.category?.value;
 
-    // Валидация полей (400 - Bad Request)
+   
     if (!name || !postedBy || !description || !category) {
       return reply.code(400).send({ error: "All fields are required" });
     }
 
-    // 2. Подготовка папки
+   
     const uploadDir = path.join(process.cwd(), 'uploads/video');
     try {
       await fs.access(uploadDir);
@@ -92,16 +91,16 @@ export const createVideoController = async (req, reply) => {
       await fs.mkdir(uploadDir, { recursive: true });
     }
 
-    // 3. Проверка пользователя (лучше сделать до обработки тяжелых видео)
+   
     const user = await User.findById(postedBy);
     if (!user) {
       return reply.code(404).send({ error: "User not found" });
     }
 
-    // 4. Обработка видео (один раз)
+    
     const videoData = req.body.video; 
     let videoPaths = [];
-// Используем внешнюю функцию saveFile
+
     if (Array.isArray(videoData)) {
       for (const file of photoData) {
         videoPaths.push(await saveFile(file, uploadDir));
@@ -115,13 +114,12 @@ export const createVideoController = async (req, reply) => {
       return reply.code(400).send({ error: "At least one video file is required" });
     }
 
-    // 5. Сохранение в БД
     const createVideo = await postModel.create({
       name,
       postedBy,
       description,
       category,
-      video: videoPaths, // Используем уже наполненный массив
+      video: videoPaths, 
     });
 
     return reply.send({ message: "Video post created successfully", createVideo });
@@ -150,7 +148,6 @@ export const updatePostController = async (req, reply) => {
       category: req.body.category?.value || existingPost.category,
     };
 
-    // --- ЛОГИКА С IF ДЛЯ ВЫБОРА ДИРЕКТОРИИ ---
     let currentUploadDir = "";
     let fieldName = "";
 
@@ -162,7 +159,7 @@ export const updatePostController = async (req, reply) => {
       fieldName = "video";
     }
 
-    // Если какой-то файл был передан
+
     if (fieldName) {
       const incomingData = req.body[fieldName];
       const files = Array.isArray(incomingData) ? incomingData : [incomingData];
@@ -176,7 +173,7 @@ export const updatePostController = async (req, reply) => {
       }
 
       if (newFilesPaths.length > 0) {
-        // Удаляем старые файлы (фото или видео)
+   
         const oldFiles = existingPost[fieldName];
         if (oldFiles && oldFiles.length > 0) {
           await Promise.all(
@@ -190,7 +187,7 @@ export const updatePostController = async (req, reply) => {
             })
           );
         }
-        // Записываем новый массив в данные для обновления
+
         updateData[fieldName] = newFilesPaths;
       }
     }
@@ -215,7 +212,7 @@ export const deletePostsController = async (req, reply) => {
       });
     }
 
-    // 1. Găsim postările pentru a recupera numele fișierelor
+
     const posts = await postModel.find({ _id: { $in: selectedIds } });
 
     if (posts.length === 0) {
@@ -225,7 +222,7 @@ export const deletePostsController = async (req, reply) => {
       });
     }
 
-    // 2. Colectăm căile fișierelor (presupunând că ai un folder 'public/photo')
+    
     const photosToDelete = [];
     posts.forEach(post => {
       if (post.photo && Array.isArray(post.photo) && post.photo.length > 0) {
@@ -237,7 +234,7 @@ export const deletePostsController = async (req, reply) => {
        await Promise.all(photosToDelete.map(async (fileName) => {
       const filePath = path.resolve(process.cwd(), 'uploads/photo', fileName);
       try {
-        await fs.access(filePath); // Verifică dacă fișierul există înainte
+        await fs.access(filePath); 
         await fs.unlink(filePath);
         console.log(`Șters cu succes: ${fileName}`);
       } catch (err) {
@@ -245,7 +242,7 @@ export const deletePostsController = async (req, reply) => {
       }
     }));
 
-    // 4. Ștergem înregistrările din baza de date
+    
     await postModel.deleteMany({ _id: { $in: selectedIds } });
 
     return reply.code(200).send({

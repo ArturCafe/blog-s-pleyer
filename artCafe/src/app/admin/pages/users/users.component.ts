@@ -67,33 +67,3 @@ handleDelete(userId: string): void {
   
   
 }
-/*
-
- getAllUserss(): void {
-
-  const token = localStorage.getItem('token');
-
-
-  this.isLoading = true;
-
-  this.http.get<any>(`${this.api}/v1/auth/get-users`, {
-    headers: {
-      Authorization: token ? `Bearer ${token}` : ''
-    }
-  }).subscribe({
-    next: (response) => {
-      this.users = response.users; // dacă backend trimite array direct
-      // sau this.users = response.users; dacă backend are { users: [...] }
-      console.log(this.users);
-      this.isLoading = false;
-    },
-    error: (err) => {
-      console.error(err);
-      alert('Something went wrong while fetching users');
-      this.isLoading = false;
-    }
-  });
-}
-
-
-*/

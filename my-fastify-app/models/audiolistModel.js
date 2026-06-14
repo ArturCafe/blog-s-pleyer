@@ -7,7 +7,7 @@ const audiolistSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    // Длительность трека в секундах (нужно для плеера до загрузки файла)
+    
     duration: {
       type: Number,
       required: true,
@@ -27,7 +27,7 @@ const audiolistSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ИСПРАВЛЕНО: Передаем корректное имя схемы audiolistSchema
+
 const AudioList = mongoose.model("AudioList", audiolistSchema);
 
 export { AudioList as audiolistModel };

@@ -43,7 +43,7 @@ export class AdminDasboardComponent implements OnInit {
   checkScreenSize() {
     this.isSmallScreen = window.innerWidth < 768;
     if (!this.isSmallScreen) {
-      this.isSidebarVisible = true; // Show sidebar by default on large screens
+      this.isSidebarVisible = true; 
     }
   }
 

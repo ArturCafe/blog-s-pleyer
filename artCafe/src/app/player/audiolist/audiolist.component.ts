@@ -34,13 +34,12 @@ export class AudiolistComponent  implements OnInit  {
   handleSubmit: any;
   user: any = "";
   audios: any[] = [];
-  selectedAudioIds: string[] = []; // Сюда будут динамически собираться все ID выбранных аудио
+  selectedAudioIds: string[] = [];
 
-  // Параметры аудиоплеера
+
   title = 'music-player';
   private readonly serverUrl = environment.urlA;
-  api: string = environment.urlA; // ИСПРАВЛЕНО: Теперь картинки [src]="api + audio.coverUrl" будут работать
-  state: any;
+  api: string = environment.urlA;
   currentFile = {
     index: 0
   };
@@ -48,7 +47,7 @@ export class AudiolistComponent  implements OnInit  {
   index = 0;
   apiUrl: any;
   currentPage: number = 1;
-  limit: number = 20; // Сколько треков загрузить
+  limit: number = 20;
   lists: any;
   toastr: any;
 
@@ -72,7 +71,7 @@ export class AudiolistComponent  implements OnInit  {
  loadLists() {
     this.audioService.getList().subscribe({
       next: (res: any) => {
-        // Записываем конкретно массив, а не весь JSON-объект целиком
+       
         this.lists = res?.audioslist || [];
         console.log(this.lists);
         
@@ -86,7 +85,7 @@ export class AudiolistComponent  implements OnInit  {
  
 
 
-  // --- ЛОГИКА ИНТЕРФЕЙСА ---
+
 
   toggleSidebar(): void {
     this.isSidebarVisible = !this.isSidebarVisible;

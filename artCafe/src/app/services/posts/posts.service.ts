@@ -20,7 +20,7 @@ export class PostService {
 private apiUrl = environment.urlBackend;
 
   deleteCommentById(id: string) {
-  // Запрос будет типа: /comments/123?skip=5&limit=5
+
   return this.http.delete<any>(`${this.apiUrl}/posts/delete-comments/${id}`);
 }
 
@@ -30,7 +30,7 @@ private apiUrl = environment.urlBackend;
     return this.http.get<{ post: Post }>(`${this.apiUrl}/posts/get-post/${id}`);
   }
 
-  /////
+
  createCommentsPost(formData: FormData): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/posts/create-comment`, formData);
   }
@@ -38,8 +38,7 @@ private apiUrl = environment.urlBackend;
  ////////////////////////////
  
 getCommentsByPostId(postId: string, skip: number) {
-  // Запрос будет типа: /comments/123?skip=5&limit=5
-  return this.http.get<any>(`${this.apiUrl}/posts/comments/${postId}?skip=${skip}&limit=5`);
+    return this.http.get<any>(`${this.apiUrl}/posts/comments/${postId}?skip=${skip}&limit=5`);
 }
 
 
@@ -55,35 +54,23 @@ getCommentsByPostId(postId: string, skip: number) {
   }
 
 getAll(offset: number, limit: number, category?: string, name?: string): Observable<any> {
-    // Формируем объект с параметрами
+   
     const queryParams: { [key: string]: string } = {
       currentPage: (Math.floor(offset / limit) + 1).toString(),
       limit: limit.toString()
     };
 
-    // Добавляем фильтры только если в них есть реальный текст
+ 
     if (category?.trim()) queryParams['category'] = category;
     if (name?.trim()) queryParams['name'] = name;
 
-    // Передаем объект напрямую в HttpParams
+
     const params = new HttpParams({ fromObject: queryParams });
 
     return this.http.get<any>(`${this.apiUrl}/posts/get-posts`, { params });
 }
 
 
-/*
-  getAll(offset: number, limit: number,categoryId?: string, name?: string): Observable<any> {
-   
-    const params = new HttpParams()
-      .set('currentPage', (offset / limit + 1).toString())  // Calculate page number
-      .set('limit', limit.toString())
-        .set('category', categoryId || '')                    // Optional category filter
-      .set('name', name || '');                              // Optional search term for name
-
-    return this.http.get<any>(`${this.apiUrl}/posts/get-posts`, { params });
-  }
-*/
 
 
   getPostsCategory(categoryId: string, page: number = 1,

@@ -22,8 +22,8 @@ import { PaginationComponent } from "../../components/pagination/pagination.comp
 export class SelecttoplayComponent implements OnInit, OnDestroy {
 
  
-  currentPage: number = 1;
-  limit: number = 5;
+  currentPage: number ;
+  limit: number= 10;
   totalPosts: number = 0;
   totalPage: number = 0;
 
@@ -37,7 +37,7 @@ export class SelecttoplayComponent implements OnInit, OnDestroy {
   selectedAudioIds: string[] = [];
 
   activeIndex = 0;
-
+  page: any;
   api: string = environment.urlA;
 successMessage: any;
 errorMessage: any;
@@ -128,27 +128,51 @@ selectedCategoryId: string = '';
 
 
 
-// 2. Этот метод вызывается автоматически при клике в сайдбаре
+
 onCategoryChanged(category: any): void {
-  // Запоминаем ID кликнутой категории
+
   this.selectedCategoryId = category?._id || '';
   
-  // Перезапускаем загрузку треков с учетом фильтра
+
   this.loadAudioes();
 }
 
-// 3. Обновленный метод загрузки
 loadAudioes(): void {
-  this.isLoading = true;
 
-  // ИСПРАВЛЕНО: Теперь передаем третий параметр (ID категории) в ваш сервис
-  this.audioService.getAll(1, 20, this.selectedCategoryId).subscribe({
+  this.isLoading = true;
+    const offset = (this.currentPage - 1) * this.limit;
+  
+    this.audioService.getAll(offset, this.limit, this.selectedCategoryId).subscribe({
+      
+      next: (response) => {
+        this.audios = response.audios || [];
+        this.totalPosts = response.totalAudios;
+        this.currentPage = response.currentPage;
+
+        
+        this.totalPage = Math.ceil(this.totalPosts / this.limit);
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error fetching posts:', error);
+        this.isLoading = false;
+      }
+    });
+  }
+
+
+loadAudioess(): void {
+  this.isLoading = true;
+  
+    const offset = (this.currentPage - 1) * this.limit;
+  
+  this.audioService.getAll( offset, this.limit, this.selectedCategoryId).subscribe({
     next: (data: any) => {
       const received = data?.audios ?? [];
 
       this.audios = received.map((a: any) => ({
         ...a,
-        // ваши дополнительные поля, если нужны
+    
       }));
 
       this.isLoading = false;
@@ -216,7 +240,9 @@ loadAudioes(): void {
 
 
  onGoTo(page: number): void {
+
     this.currentPage = page;
+     this.page = page;
    this.loadAudioes();
   }
 

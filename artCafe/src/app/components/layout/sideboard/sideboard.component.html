@@ -2,13 +2,12 @@
 
 
 
-<!-- Боковое меню -->
 <div class="sidenav" [ngClass]="{ 'open': isOpen$ | async }">
   <div class="pcnav" >
-  <!-- Кнопка закрытия -->
+
   <span class="closebtn text-white" (click)="close()">&times;</span> 
 
-  <!-- Аватар пользователя -->
+
   <a *ngIf="user" class="mb-3 d-block text-center">
     <img *ngIf="user.avatar && user.avatar.length > 0; else noavatar" 
          [src]="apiImg + user.avatar[0]" 
@@ -24,18 +23,18 @@
     </ng-template>
   </a>
 
-  <!-- Заголовок -->
+
   <div class="text-center mb-3">
     <h1 class="h4 text-white"><b>content</b></h1>
   </div>
 
-  <!-- Контент меню и категории -->
+ 
   <div class="d-flex flex-column align-items-center w-100">
     <a routerLink="/mp3" class=" btnmp3">mp3</a>
     
     <span class="text-muted text-uppercase small fw-bold mb-2">category</span>
     
-    <!-- Список категорий -->
+
     <div *ngIf="categories && categories.length > 0" class="w-100 px-2 text-center">
 
     <div *ngFor="let category of categories">

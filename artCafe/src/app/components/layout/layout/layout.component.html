@@ -5,9 +5,7 @@
   <div class="container-fluid align-items-start align-items-lg-center">
     
     <!-- ========================================== -->
-    <!-- 1. ВАРЬЯНТ ДЛЯ МОБИЛЬНОГО (ЭКРАН МИК)      -->
-    <!-- Все ссылки всегда открыты, слева и списком -->
-    <!-- ========================================== -->
+    
     <div class="d-flex flex-column d-lg-none gap-2 py-1 align-items-start">
       <a routerLink="/" class="navbar-brand m-0 fw-bold">Home</a>
       
@@ -23,7 +21,7 @@
       </ng-container>
      
 
-  <!-- ИСПРАВЛЕНО: Теперь кнопка вызывает метод Angular компонента -->
+  
   <span (click)="openSidebar()"class="nav-link text-dark fw-semibold py-1" style="cursor: pointer;">
     <i class="fa fa-bars me-1"></i> open sideboard
   </span>
@@ -34,9 +32,6 @@
 
 
 
-    <!-- ========================================== -->
-    <!-- 2. ОРИГИНАЛЬНЫЙ ВАРЬЯНТ ДЛЯ ПК (ЭКРАН МАРЕ) -->
-    <!-- Оставлен точно в том виде, как вы прислали -->
     <!-- ========================================== -->
     <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarContent"> 
       
@@ -73,7 +68,7 @@
   </div>
 </nav>
 
-<!-- Обертка контента -->
+
 <main>
   <router-outlet></router-outlet>
 </main>

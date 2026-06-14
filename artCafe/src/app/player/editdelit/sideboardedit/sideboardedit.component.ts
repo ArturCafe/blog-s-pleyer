@@ -15,8 +15,8 @@ import { CategoryaudiService } from '../../../services/categoryA/categoryaudi.se
   styleUrls: ['./sideboardedit.component.css']
 })
 export class SideboardeditComponent implements OnInit {
-// calculează offset pixeli (în component CSS itemHeight trebuie să se potrivească)
-itemHeight = 56; // exemplu: 48px + gap, ajustează la CSS
+
+itemHeight = 56; 
   currentIndex: number;
   user: any;
   categories: Category[];

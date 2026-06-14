@@ -39,7 +39,7 @@ await fastify.register(multipart, {
 
 
 
- //const { name, postedBy, description, category } = req.body;
+
 
 fastify.post(
   "/create-photopost", 

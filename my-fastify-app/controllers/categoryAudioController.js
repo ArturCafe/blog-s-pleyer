@@ -1,18 +1,18 @@
 import categoryAydioModel from '../models/categoryAudioModel.js'
 
-// Вспомогательная функция для генерации обязательного поля slug
+
 const generateSlug = (text) => {
   return text
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, '-')           // Пробелы в дефисы
-    .replace(/&/g, '-and-')         // Замена знака &
-    .replace(/[^\w\-]+/g, '')       // Удаление спецсимволов
-    .replace(/\-\-+/g, '-');        // Удаление двойных дефисов
+    .replace(/\s+/g, '-')          
+    .replace(/&/g, '-and-')         
+    .replace(/[^\w\-]+/g, '')       
+    .replace(/\-\-+/g, '-');        
 };
 
-// 1. Создание категории
+
 export const createACategoryController = async (req, reply) => {
   try {
     const { name } = req.body;
@@ -20,7 +20,7 @@ export const createACategoryController = async (req, reply) => {
       return reply.code(400).send({ message: "Name is required" });
     }
     
-    // ИСПРАВЛЕНО: Заменено ошибочное categoryModel на корректное categoryAydioModel
+    
     const existingCategory = await categoryAydioModel.findOne({ name });
     if (existingCategory) {
       return reply.code(200).send({
@@ -29,7 +29,7 @@ export const createACategoryController = async (req, reply) => {
       });
     }
     
-    // ИСПРАВЛЕНО: Добавлен обязательный для вашей схемы slug
+  
     const category = await new categoryAydioModel({
       name,
       slug: generateSlug(name)
@@ -46,7 +46,7 @@ export const createACategoryController = async (req, reply) => {
   }
 }
 
-// 2. Обновление категории
+
 export const updateACategoryController = async (req, reply) => {
   try {
     const { name } = req.body; 
@@ -56,7 +56,7 @@ export const updateACategoryController = async (req, reply) => {
       return reply.code(400).send({ message: "Name is required" });
     }
 
-    // ИСПРАВЛЕНО: При изменении имени также автоматически обновляется slug
+    
     const category = await categoryAydioModel.findByIdAndUpdate(
       id,
       { name, slug: generateSlug(name) }, 
@@ -81,7 +81,7 @@ export const updateACategoryController = async (req, reply) => {
   }
 };
 
-// 3. Получение всех категорий
+
 export const categoryAController = async (req, reply) => { 
   try {
     const category = await categoryAydioModel.find({});
@@ -101,20 +101,21 @@ export const categoryAController = async (req, reply) => {
   }
 };
 
-// 4. Удаление категории
+
+
 export const deleteACategoryController = async (req, reply) => {
   try {
     const { id } = req.params;
     await categoryAydioModel.findByIdAndDelete(id);
     
-    // ИСПРАВЛЕНО: Добавлен return, чтобы завершить выполнение функции
+   
     return reply.code(200).send({
       success: true,
       message: "Categry Deleted Successfully",
     });
   } catch (error) {
     console.log(error);
-    // ИСПРАВЛЕНО: Добавлен return
+    
     return reply.code(500).send({
       success: false,
       message: "error while deleting category",
@@ -123,8 +124,8 @@ export const deleteACategoryController = async (req, reply) => {
   }
 };
 
-// 5. Получение одной категории
-export const singleACategoryController = async (req, reply) => { // ИСПРАВЛЕНО: Аргумент res заменен на reply для Fastify
+
+export const singleACategoryController = async (req, reply) => { 
   try {
     const category = await categoryAydioModel.findOne({ slug: req.params.slug });
     
@@ -132,7 +133,7 @@ export const singleACategoryController = async (req, reply) => { // ИСПРАВ
       return reply.code(404).send({ success: false, message: "Category not found" });
     }
 
-    // ИСПРАВЛЕНО: Express-метод .status() изменен на .code() для Fastify
+    
     return reply.code(200).send({
       success: true,
       message: "Get SIngle Category SUccessfully",
@@ -140,7 +141,7 @@ export const singleACategoryController = async (req, reply) => { // ИСПРАВ
     });
   } catch (error) {
     console.log(error);
-    // ИСПРАВЛЕНО: Express-метод .status() изменен на .code() для Fastify
+   
     return reply.code(500).send({
       success: false,
       error: error.message,

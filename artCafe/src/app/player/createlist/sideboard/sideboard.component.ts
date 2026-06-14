@@ -22,7 +22,7 @@ export class  SideboardComponent  implements OnInit {
 
    
   constructor(
-//home/art/Desktop/FASTFAY/artCafe/src/assets
+
 
   public authService: AuthuserService
   ) {}

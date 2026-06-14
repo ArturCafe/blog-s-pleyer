@@ -13,17 +13,13 @@ export class CategoryFormComponent {
   @Output() valueChange = new EventEmitter<string>();
   @Output() submitForm = new EventEmitter<void>();
 
- // onSubmit(event: Event) {
-  //  event.preventDefault();
-  //  this.submitForm.emit();
- // }
+ 
   onSubmit(event: Event) {
     event.preventDefault();
   
-    // Emită valoarea actualizată
+
     this.valueChange.emit(this.value);
-  
-    // Apoi trimite semnalul de submit
+
     this.submitForm.emit();
   }
   

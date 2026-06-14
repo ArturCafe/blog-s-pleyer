@@ -39,8 +39,7 @@ throw new Error('Method not implemented.');
   updatedName = '';
   selected: any | null = null;
   visible = false;
-  postId: any; // В данном контексте это ID текущей выбранной категории
-  
+  postId: any; 
   successMessage: any;
   errorMessage: any;
   isLoading = false;
@@ -70,8 +69,7 @@ throw new Error('Method not implemented.');
 
     this.isMobile = window.innerWidth < 768;
   
-    // ИСПРАВЛЕНО: Подписываемся на изменение параметров маршрута.
-    // Теперь при клике по сайдбару список треков будет обновляться автоматически.
+    
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
@@ -91,7 +89,7 @@ throw new Error('Method not implemented.');
 
 loadCategories(): void {
   this.categoryService.getAll().subscribe({
-    next: (data) => this.categories = data, // Сюда мгновенно запишется локальный JSON
+    next: (data) => this.categories = data, 
     error: () => this.toastr.error('Error loading categories')
   });
 }
@@ -126,32 +124,30 @@ loadCategories(): void {
 handleUpdate() {
   const audioId = this.selected ? this.selected['_id'] : null;
 
-  // Проверяем, что ID есть и текстовое поле не пустое
+ 
   if (audioId && this.value.trim()) {
-    this.loading = true; // Включаем спиннер загрузки
+    this.loading = true; 
 
     const updateData = new FormData();
     
-    // ВАЖНО: Добавляем текстовое поле. Fastify примет его как строку 
-    // и автоматически обернет в объект { value: "текст" }
+    
     updateData.append('name', this.value.trim());
 
-    // Если в форме был выбран новый аудиофайл (через input type="file"),
-    // добавляем его в FormData с тем же именем поля, что ожидает бэкенд
+   
     if (this.audio && this.audio.length > 0) {
       updateData.append('audioUrl', this.audio[0], this.audio[0].name);
     }
 
-    // Отправляем запрос через ваш сервис
+  
     this.audioService.update(audioId, updateData).subscribe({
       next: (response: any) => {
-        this.visible = false; // Закрываем модальное окно
+        this.visible = false; 
         this.toastr.success('Audio updated successfully');
         
-        // Сбрасываем выбранный файл в инпуте
+    
         this.audio = null; 
         
-        // Перезагружаем список треков текущей категории, чтобы увидеть обновленное имя
+       
         this.loadAudios(this.postId); 
         this.loading = false;
       },
@@ -179,7 +175,7 @@ handleUpdate() {
           next: () => {
             this.visible = false;
             this.toastr.success('Audio updated successfully');
-            this.loadAudios(this.postId); // Обновляем список текущей категории
+            this.loadAudios(this.postId); 
           },
           error: (err) => {
             console.error(err);
@@ -195,8 +191,7 @@ handleUpdate() {
     this.audioService.delete(id).subscribe({
       next: () => {
         this.toastr.success('Audio deleted successfully');
-        // ИСПРАВЛЕНО: Передаем `this.postId` (ID категории), чтобы обновить текущий список,
-        // а не `id` удаленного трека, который возвращал пустой массив.
+       
         this.loadAudios(this.postId); 
       },
       error: (err) => {

@@ -15,7 +15,7 @@ export class SideboardComponent implements OnInit{
 
  public selectedCategoryId: string | null = null;
  
-  //user: any = "";
+
   user: User | null = null;
   apiUrl = environment.urlBackend;
   
@@ -38,19 +38,19 @@ export class SideboardComponent implements OnInit{
 
 
 
-  @Input() categories: Category[] = []; // Input from parent
-  @Output() categorySelected = new EventEmitter<Category>(); // Output to parent
+  @Input() categories: Category[] = []; 
+  @Output() categorySelected = new EventEmitter<Category>(); 
 
  
 
 onCategoryClick(category: Category) {
-  // Dacă e deja selectată, o deselectăm
+  
   if (this.selectedCategoryId === category._id) {
     this.selectedCategoryId = null;
     localStorage.removeItem('selectedCategoryId');
-    this.categorySelected.emit(category); // ⚠️ Trimitem null pentru resetare
+    this.categorySelected.emit(category); // ⚠️ 
   } else {
-    // Altfel, selectăm categoria
+  
     this.selectedCategoryId = category._id;
     localStorage.setItem('selectedCategoryId', category._id);
     this.categorySelected.emit(category);

@@ -1,8 +1,8 @@
 <div class="container-fluid p-3 dashboard">
-    <!-- Row principal -->
+
     <div class="row">
   
-      <!-- Sidebar toggle (pe mobil) -->
+      
       <div class="col-12 d-md-none text-end mb-2">
   <button class="btn btn-outline-secondary" (click)="toggleSidebar()">
           <i class="fa fa-bars"></i>
@@ -10,7 +10,7 @@
       </div>
 
 
-      <!-- Sidebar (ascuns pe mobil dacă isSidebarVisible = false) -->
+      
       <div style="margin-top: 50px"
         class="col-md-3"
         [ngClass]="{ 'd-none d-md-block': !isSidebarVisible && isMobile }"
@@ -18,7 +18,7 @@
        
       </div>
   
-      <!-- Content principal -->
+     
       <div class="col-md-9"  style="margin-top: 150px" >
         <h1 class="text-center">Admin Postt</h1>
       <div class="d-flex flex-wrap justify-content-center">
@@ -102,9 +102,6 @@
                  
                 </div>
               
-          
-             
-          
       
             </div>
           </div>

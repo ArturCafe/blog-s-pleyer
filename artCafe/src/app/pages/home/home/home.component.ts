@@ -12,7 +12,7 @@ import { SideboardComponent } from "../../../components/layout/sideboard/sideboa
 
 import { ContentCardComponent } from "../../../components/content-card/content-card.component";
 import { AuthuserService } from '../../../services/auth/authuser.service';
-import { SideboardService } from '../../../services/sideboard/sideboard.service';
+
 import { PaginationComponent } from '../../../components/pagination/pagination.component';
 
 
@@ -59,15 +59,11 @@ export class HomeComponent implements OnInit {
     private router: Router,
     public authService: AuthuserService,
     private postService: PostService,
-    private sideboardService: SideboardService 
+  
   ) { }
 
   ngOnInit(): void {
 
-
-
-    
-  
 
  this.user = this.authService.getUser();
 
@@ -84,8 +80,6 @@ export class HomeComponent implements OnInit {
 
 
 
-
-  
   addLike(post: Post): void {
     if (!this.user || !this.user._id) {
       console.warn('User not logged in!');
@@ -116,8 +110,6 @@ export class HomeComponent implements OnInit {
   
 
  
- 
-
   loadCategories(): void {
     this.categoryService.getAll().subscribe((data: Category[]) => {
       this.categories = data;

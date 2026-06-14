@@ -34,23 +34,23 @@ lists: any[] = [];
   constructor(
     private categoryService: CategoryService,
     private audioService: AudioService,
-    private authService: AuthuserService,   // ИСПРАВЛЕНО: Внедрено через конструктор
-    private toastr: ToastrService,     // ИСПРАВЛЕНО: Внедрено через конструктор
-    private router: Router             // ИСПРАВЛЕНО: Внедрено через конструктор
-  ) {}
+    private authService: AuthuserService,   
+    private toastr: ToastrService,     
+    private router: Router      
+        ){}
 
   ngOnInit() {
-    // 1. Проверяем авторизацию пользователя
+   
     const userPayload = this.authService.getUser();
     if (userPayload) {
       this.user = userPayload;
     } else {
       this.toastr.warning('Session expired. Please login again.');
       this.router.navigate(['/login']);
-      return; // Прерываем выполнение, если юзер не залогинен
+      return; 
     }
 
-    // 2. Загружаем категории/плейлисты
+    
     this.loadLists();
   }
 
@@ -58,11 +58,11 @@ lists: any[] = [];
     this.isSidebarVisible = !this.isSidebarVisible;
   }
 
-   // ИСПРАВЛЕНО: Достаем массив audioslist из ответа сервера
+  
   loadLists() {
     this.audioService.getList().subscribe({
       next: (res: any) => {
-        // Записываем конкретно массив, а не весь JSON-объект целиком
+      
         this.lists = res?.audioslist || [];
       },
       error: (err) => {
@@ -79,7 +79,7 @@ lists: any[] = [];
       this.audioService.deleteList(id).subscribe({
         next: () => {
           this.toastr.success('Audio deleted successfully');
-          this.loadLists(); // ИСПРАВЛЕНО: Обновляем таблицу аудиозаписей
+          this.loadLists(); 
         },
         error: (err) => this.toastr.error('Delete failed')
       });
@@ -87,7 +87,7 @@ lists: any[] = [];
   }
 
   handleSubmit() {
-    // 1. Базовая валидация
+   
     if (!this.name.trim()) {
       this.toastr.warning('Please fill all required fields.');
       return;
@@ -100,17 +100,17 @@ lists: any[] = [];
 
     this.loading = true;
 
-    // 2. Сбор данных в FormData
+    
     const formData = new FormData();
     formData.append('name', this.name);
     formData.append('postedBy', this.user._id);
 
-    // 3. Отправка запроса через сервис
+   
     this.audioService.createList(formData).subscribe({
       next: (res) => {
         this.toastr.success('Audio list created successfully');
-        this.name = ''; // Очищаем поле ввода
-        this.loadLists(); // Обновляем таблицу, чтобы новый список сразу появился
+        this.name = ''; 
+        this.loadLists(); 
       },
       error: (err) => {
         console.error(err);

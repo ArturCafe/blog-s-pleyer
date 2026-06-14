@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { environment } from '../../../../environments/environment';
 import { AdminSideboardComponent } from '../../components/layout/admin-sideboard/admin-sideboard.component';
-import { Router } from '@angular/router';
+
 import { AuthuserService } from '../../../services/auth/authuser.service';
 
 @Component({
@@ -34,9 +34,9 @@ export class AdminProfilComponent implements OnInit {
     private fb: FormBuilder,
     private http: HttpClient,
     public authService: AuthuserService
-   // private router: Router
+
   ) {
-    // ✔️ FORMULARUL EXISTĂ IMEDIAT
+
     this.profileForm = this.fb.group({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
@@ -51,7 +51,7 @@ ngOnInit(): void {
   if (userPayload) {
     this.user = userPayload;
     
-    // Деструктуризация с проверкой
+    
     const { name, email, phone, address, avatar } = this.user;
 
     this.profileForm.patchValue({
@@ -61,16 +61,16 @@ ngOnInit(): void {
       address: address || ''
     });
 
-    // ИСПРАВЛЕННЫЙ ПУТЬ: проверяем, если аватар уже является полной ссылкой (base64) или именем файла
+    
     if (avatar) {
-      // Если в БД хранится только имя файла (например "123.jpg")
+      
     this.avatarPreviewUrl = `${this.apiImg}/uploads/avatar/${avatar}` ;
-    // this.avatarPreviewUrl =avatar ? `${this.apiImg}/uploads/avatar/${this.user.avatar}`:`${this.apiImg}/uploads/avatar/${avatar}`;
-      this.isFileUploaded = true; // Чтобы кнопка сразу была "Schimbă Avatarul"
-    }
+   
+      this.isFileUploaded = true; 
   }
-}
 
+}
+}
 
   onFileChange(event: any) {
     const file = event.target.files[0];
@@ -99,7 +99,7 @@ ngOnInit(): void {
   this.isLoading = true;
   const formData = new FormData();
   
-  // Folosim getRawValue() sau mapăm manual
+
   formData.append('id', this.user._id);
   formData.append('name', this.profileForm.value.name);
   formData.append('email', this.profileForm.value.email);
@@ -135,11 +135,11 @@ ngOnInit(): void {
       this.errorMessage = '';
     }, 3000);
   }
-//updatedProfile
+
 
 
 handleImgError(event: any) {
-  event.target.src = 'assets/noPosts.jpeg'; // Заглушка, если файл не найден по URL
+  event.target.src = 'assets/noPosts.jpeg'; 
 }
 
 

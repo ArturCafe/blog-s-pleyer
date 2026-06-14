@@ -21,11 +21,10 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { AdminProfilComponent } from './admin/pages/admin-profil/admin-profil.component';
 import { AdminPostComponent } from './admin/pages/admin-post/admin-post.component';
 import { Mp3Component } from './player/mp3/mp3.component';
-import { AudioComponent } from '../app/player/auduio/audio.component';
+import { AudioComponent } from './player/download/audio.component';
 import { EditdelitComponent } from './player/editdelit/editdelit.component';
-import { CategoryAudiComponent } from './player/category-audi/category-audi.component';
+import { CategoryAudiComponent } from './player/category/category-audi.component';
 import { SelecttoplayComponent } from './player/selecttoplay/selecttoplay.component';
-import { AudiolistComponent } from './player/audiolist/audiolist.component';
 import { CreatelistComponent } from './player/createlist/createlist.component';
 import { ListIdComponent } from './player/list-id/list-id.component';
 
@@ -33,10 +32,10 @@ import { ListIdComponent } from './player/list-id/list-id.component';
 
 export const routes: Routes = [
     {
-       path: '',component: LayoutComponent ,  // Layout-ul principal pentru ruta de bază
+       path: '',component: LayoutComponent , 
        children: [
 
-            { path: '', component: HomeComponent },  // Pagina Home este încărcată pe calea de bază
+            { path: '', component: HomeComponent },  
             {path:'login',component: LoginuserComponent, canActivateChild:[NoguarduserGuard]},
             {path:'register',component: RegisterComponent, canActivateChild:[NoguarduserGuard]},
             {path:'post/:id',component: PostIdComponent, canActivateChild:[NoguarduserGuard]},
@@ -44,12 +43,10 @@ export const routes: Routes = [
             {path:'contact/:id',component: ContactComponent, canActivateChild:[NoguarduserGuard]},
            
             {path:'mp3',  component: Mp3Component, canActivateChild:[NoguarduserGuard]},
-            
             {path:'create-audio', component: AudioComponent},
             {path:'edite-delite', component: EditdelitComponent},
             {path:'category-audio/:id', component: CategoryAudiComponent},
             {path:'make-playlists', component: SelecttoplayComponent},
-            {path:'audio-lists', component: AudiolistComponent},
             {path:'create-lists', component: CreatelistComponent},
             {path:'list/:id', component: ListIdComponent},
 

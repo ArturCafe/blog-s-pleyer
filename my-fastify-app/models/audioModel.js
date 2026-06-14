@@ -15,27 +15,28 @@ const audioSchema = new mongoose.Schema(
       type: String,
       required: false,
     },
-    // URL или путь к аудиофайлу
+
     audioUrl: {
       type: String,
       required: true, 
     },
-    // URL или путь к обложке трека
+
     coverUrl: {
       type: String,
-      default: "default-cover.jpg", // Лучше дефолтный URL, чем строка "undefined"
+      default: "default-cover.jpg",
     },
-    // Длительность трека в секундах (нужно для плеера до загрузки файла)
+
     duration: {
       type: Number,
       required: true,
       default: 0,
     },
-    // Количество прослушиваний
+
     views: {
       type: Number,
       default: 0,
     },
+
     likes: {
       type: [mongoose.Schema.Types.ObjectId],
       ref: "User",
@@ -56,15 +57,17 @@ const audioSchema = new mongoose.Schema(
       ref: "Comment",
       default: [],
     },
-    // Флаг приватности (по желанию)
+    
     isPrivate: {
       type: Boolean,
       default: false,
     }
   },
+  
   { timestamps: true }
 );
 
-// Исправлено: передаем правильную схему audioSchema
+
+
 const Audio = mongoose.model("Audio", audioSchema);
 export { Audio as audioModel };

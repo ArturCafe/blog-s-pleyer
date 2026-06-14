@@ -9,7 +9,7 @@
  
         <form  [formGroup]="profileForm"  (ngSubmit)="handleUpdate()"
         class="m-1 w-75">
-          <!-- Alert Messages & Spinner (fără modificări) -->
+       
           <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
           <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
           <div *ngIf="isLoading" class="spinner-border text-primary" role="status">
@@ -38,13 +38,13 @@
 
   <input id="avatarInput" type="file" accept="image/*" (change)="onFileChange($event)" hidden />
 
-  <!-- Динамическая кнопка -->
+
   <label class="btn mt-2" [ngClass]="avatarPreviewUrl ? 'btn-outline-secondary' : 'btn-primary'" for="avatarInput">
     {{ avatarPreviewUrl ? 'Schimbă Avatarul' : 'Upload Avatar' }}
   </label>
 </div>
 
-          <!-- --------------------------------------- -->
+    
 
           <!-- Name -->
           <div class="mb-3">

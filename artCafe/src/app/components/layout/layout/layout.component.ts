@@ -18,8 +18,8 @@ import { environment } from '../../../../environments/environment';
     NgbDropdownModule, FooterComponent, RouterOutlet,
   ],
   templateUrl: './layout.component.html',
-  styleUrl: './layout.component.css'  // ИСПРАВЛЕНО: изменено styleUrls на styleUrl для одиночной строки
-})
+  styleUrl: './layout.component.css'  })
+
 export class LayoutComponent implements OnInit {
 
   public user: any = null;
@@ -28,7 +28,7 @@ export class LayoutComponent implements OnInit {
   private api = environment.urlBackend;
 
   constructor(
-    public sideboardService:  SideboardService ,// Сервис доступен как public для вызова в HTML
+    public sideboardService:  SideboardService ,
     public authServ: AuthuserService,
     private router: Router
   ) {}
@@ -47,7 +47,7 @@ export class LayoutComponent implements OnInit {
     });
   }
 
- // Метод для вызова из HTML
+
   openSidebar(): void {
     this.sideboardService.open();
   }

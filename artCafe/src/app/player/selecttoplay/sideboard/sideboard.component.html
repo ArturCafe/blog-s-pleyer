@@ -5,14 +5,14 @@ class="container d-flex justify-content-between align-items-center">
       
 
   <a *ngIf="user" href="#" class="mb-3">
-  <!-- Проверяем, что массив существует и в нём есть хотя бы один элемент -->
+ 
   <img *ngIf="user.avatar && user.avatar.length > 0; else noAvatar"
     
        alt="User Avatar"
        class="img-fluid rounded shadow-sm rounded-circle"
        style="width: 65px; cursor: pointer;" />
 
-  <!-- Шаблон для пустой заглушки (если массив [] или равен null/undefined) -->
+  
   <ng-template #noAvatar>
     <img src="assets/noPosts.jpeg"
          alt="Default Avatar"

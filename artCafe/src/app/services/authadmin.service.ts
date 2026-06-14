@@ -22,7 +22,7 @@ export class AuthadminService {
 
   saveDataProfil(token:any){
     
-  //  let decodeToken= this.helper.decodeToken(token)
+ 
     
    localStorage.setItem('token',token)
 

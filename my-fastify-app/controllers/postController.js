@@ -17,10 +17,10 @@ dotenv.config();
 
 export const getPostsCategoryController = async (req, reply) => {
   try {
-    // 1. Preluăm ID-ul din parametrii URL-ului (conform rutei tale)
+  
     const { id } = req.params; 
     
-    // 2. Preluăm query params pentru paginare
+
     const { page = 1, limit = 5 } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
 
@@ -31,18 +31,18 @@ export const getPostsCategoryController = async (req, reply) => {
       });
     }
 
-    // 3. Executăm interogările în paralel pentru performanță
+ 
     const [posts, total] = await Promise.all([
       postModel
-        .find({ category: id }) // Folosim ID-ul primit în query
-        .populate("category")   // Opțional: dacă vrei și detaliile categoriei
+        .find({ category: id }) 
+        .populate("category")  
         .skip(skip)
         .limit(Number(limit))
-        .sort({ createdAt: -1 }), // Cele mai noi primele
+        .sort({ createdAt: -1 }), 
       postModel.countDocuments({ category: id })
     ]);
 
-    // 4. Trimitem răspunsul
+   
     return reply.code(200).send({
       success: true,
       message: "Posts fetched successfully",
@@ -87,7 +87,7 @@ export const getPostsController = async (req, reply) => {
     const page = parseInt(currentPage, 10) || 1;
     const pageSize = parseInt(limit, 10) || 10;
 
-    // Делаем запросы к базе данных через вашу настоящую модель (postModel)
+    
     const [postsCount, posts] = await Promise.all([
 
       postModel.countDocuments(filter),
@@ -96,18 +96,18 @@ export const getPostsController = async (req, reply) => {
       
         .populate({
           path: 'category',
-          options: { strictPopulate: false } // Защита от ошибки 500
+          options: { strictPopulate: false } 
         }) 
 
         .populate({ 
           path: 'comments',
-          options: { strictPopulate: false } // Посты загрузятся, даже если комментариев нет
+          options: { strictPopulate: false } 
         })
 
         .skip((page - 1) * pageSize)
         .limit(pageSize)
         .sort({ createdAt: -1 })
-        .lean() // Обязательно для правильной JSON-сериализации в Fastify
+        .lean() 
     ]);
 
     return reply.code(200).send({
@@ -127,7 +127,7 @@ export const getPostsController = async (req, reply) => {
 
 export const getPostIdController = async (req, reply) => {
   try {
-    const { id } = req.params; // Деструктуризация pid
+    const { id } = req.params; 
     const post = await postModel
       .findById(id)
       .populate("category")
@@ -147,17 +147,15 @@ export const getPostIdController = async (req, reply) => {
 
 ////////////
 
-//  userComment   commentPost
 
 export const createCommentPostController = async (req, reply) => {
 
 try {
-    // Извлекаем .value из каждого поля multipart-формы
+
     const text = req.body.text?.value;
     const userComment = req.body.userComment?.value;
     const commentPost = req.body.commentPost?.value;
 
-    // Дальше логика остается прежней
     if (!text) return reply.code(400).send({ message: 'Комментарий не может быть пустым' });
     if (!commentPost) return reply.code(400).send({ message: 'ID поста обязателен' });
     if (!userComment) return reply.code(400).send({ message: 'ID пользователя обязателен' });
@@ -183,7 +181,7 @@ try {
     });
 
   } catch (err) {
-    // Исправлено: используем request, так как он указан в аргументах функции
+   
     request.log.error(err); 
     return reply.code(500).send({ error: err.message });
   }
@@ -211,8 +209,9 @@ try {
 
 
  export const likePostController = async (req, reply) => {
+
     try {
-      // Поддержка и JSON, и FormData
+  
       const userId = req.body.userId?.value || req.body.userId;
       const { postId } = req.params;
 
@@ -226,21 +225,21 @@ try {
         return reply.code(404).send({ error: "Post not found" });
       }
 
-// 2. Безопасный поиск (добавляем ?. и проверку id)
+
 const userLikedPost = post.likes.some(id => id?.toString() === userId.toString());
 
 if (userLikedPost) {
-  // 3. Безопасная фильтрация
+
   post.likes = post.likes.filter(id => id && id.toString() !== userId.toString());
 } else {
   post.likes.push(userId);
 }
       await post.save();
   
-      // ВАЖНО: Отправляем объект с ключом 'post', чтобы Angular его увидел
+    
       return reply.code(200).send({ 
         message: userLikedPost ? "Unliked" : "Liked", 
-        post // Было 'data', стало 'post'
+        post 
       });
 
     } catch (err) {
@@ -249,8 +248,6 @@ if (userLikedPost) {
 };
 
 
-
-// product list base on page
 export const postListController = async (req, res) => {
   try {
     const perPage = 6;
@@ -276,7 +273,7 @@ export const postListController = async (req, res) => {
 };
 
 
-// similar products
+
 export const realtedPostController = async (req, res) => {
   try {
     const { pid, cid } = req.params;
@@ -307,16 +304,16 @@ export const realtedPostController = async (req, res) => {
 export const getpostCommentaryController = async (req, res) => {
   try {
     const postId = req.params.id;
-    // Получаем из запроса, сколько пропустить (по дефолту 0)
+
     const skip = parseInt(req.query.skip) || 0; 
-    const limit = 5; // Жестко по 5, как ты хотел
+    const limit = 5;
 
     const comments = await commentModel
       .find({ commentPost: postId })
       .populate('userComment', 'name avatar email')
-      .sort({ createdAt: -1 }) // Обычно новые сверху, добавь если нужно
-      .skip(skip)   // Пропускаем те, что уже есть
-      .limit(limit); // Берем следующие 5
+      .sort({ createdAt: -1 }) 
+      .skip(skip)   
+      .limit(limit); 
 
     const totalComments = await commentModel.countDocuments({ commentPost: postId });
 
@@ -324,7 +321,7 @@ export const getpostCommentaryController = async (req, res) => {
       success: true,
       comments,
       totalComments,
-      count: comments.length // чтобы фронту было легче проверять
+      count: comments.length 
     });
   } catch (error) {
     console.log(error);
@@ -335,16 +332,18 @@ export const getpostCommentaryController = async (req, res) => {
     });
   }
 };
+
+
 export const deleteCommentaryController = async (req, reply) => {
   const { id } = req.params;
-  const userId = req.user._id; // Теперь это безопасно доступно благодаря verifyJWT
+  const userId = req.user._id; 
 
 
   const comment = await commentModel.findById(id);
   
   if (!comment) return reply.code(404).send({ message: "Не найдено" });
 
-  // Проверка владельца или админа (role === 1)
+  
   if (comment.userComment.toString() !== userId.toString() && req.user.role !== 1) {
     return reply.code(403).send({ message: "Нет доступа" });
   }
@@ -354,14 +353,13 @@ export const deleteCommentaryController = async (req, reply) => {
 };
 
 
-// const userId = req.user._id;
+
 
 export const deleteCommentaryControllerr = async (req, reply) => {
   try {
-    // Извлекаем id из параметров (например, /api/comment/:id)
+   
     const { id } = req.params; 
 
-    // Для одного ID используем findByIdAndDelete
     const deletedComment = await commentModel.findByIdAndDelete(id);
 
     if (!deletedComment) {

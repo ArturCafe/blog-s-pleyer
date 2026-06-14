@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// 1. Инициализация схемы Mongoose
+
 const categoryAudioSchema = new mongoose.Schema({
   name: { 
     type: String, 
@@ -14,11 +14,11 @@ const categoryAudioSchema = new mongoose.Schema({
   }
 });
 
-// 2. Создание и экспорт модели Mongoose
+
 const CategoryAudio = mongoose.model("CategoryAudio", categoryAudioSchema);
 export default CategoryAudio;
 
-// 3. Статический массив музыкальных категорий
+
 export const music_categories = [
   { "_id": "660d1a2b3c4d5e6f7a8b9c01", "name": "pop", "slug": "pop" },
   { "_id": "660d1a2b3c4d5e6f7a8b9c02", "name": "rock", "slug": "rock" },
@@ -38,10 +38,10 @@ export const music_categories = [
   { "_id": "660d1a2b3c4d5e6f7a8b9c16", "name": "latin", "slug": "latin" }
 ];
 
-// 4. Функция автоматического наполнения базы данных при старте
+
 const seedCategories = async () => {
   try {
-    // Подготовка операций: если _id совпадает, данные не перезаписываются благодаря $setOnInsert
+   
     const operations = music_categories.map(category => ({
       updateOne: {
         filter: { _id: category._id },
@@ -60,7 +60,7 @@ const seedCategories = async () => {
   }
 };
 
-// 5. Слушатель подключения к БД (сработает один раз сразу после успешного коннекта)
+
 mongoose.connection.once("open", () => {
   seedCategories();
 });
